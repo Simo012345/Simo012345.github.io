@@ -232,30 +232,6 @@ footer a:hover{color:var(--cy)}
 .still{width:150px;height:150px;object-fit:contain;image-rendering:pixelated}
 
 .shot-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
-.shot-card{
-  margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;
-  overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column;
-  transition:transform .28s,border-color .28s,box-shadow .28s;
-}
-.shot-card:hover{transform:translateY(-4px);border-color:var(--cy);box-shadow:0 16px 36px rgba(0,0,0,.45)}
-.shot-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .45s ease}
-.shot-card:hover img{transform:scale(1.03)}
-.shot-card figcaption{padding:14px 16px;font-size:14px;color:#fff;font-weight:600}
-.shot-card figcaption small{display:block;margin-top:4px;font-weight:400;color:var(--mute);font-size:13px;line-height:1.45}
-
-/* Lightbox modal */
-#lightbox{
-  position:fixed;inset:0;z-index:50;background:rgba(4,5,10,.92);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  display:none;flex-direction:column;align-items:center;justify-content:center;
-  padding:24px;gap:14px;
-}
-#lightbox.open{display:flex}
-#lightbox img{max-width:min(1200px,94vw);max-height:78vh;border-radius:14px;border:1px solid rgba(62,230,255,.35);box-shadow:0 24px 60px rgba(0,0,0,.7)}
-#lbCap{color:#e9ecf5;font-size:15px;text-align:center;max-width:72ch}
-#lbCap small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
-.lb-bar{display:flex;gap:10px;align-items:center}
-
 /* Toast */
 #toast{
   position:fixed;bottom:22px;right:22px;z-index:60;
@@ -313,15 +289,6 @@ footer a:hover{color:var(--cy)}
   <span>Français · English · العربية</span>
 </div></footer>
 
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
-  <img id="lbImg" src="" alt="">
-  <div id="lbCap"></div>
-  <div class="lb-bar">
-    <button class="btn ghost" id="lbPrev" type="button">←</button>
-    <button class="btn ghost" id="lbClose" type="button">Esc · Fermer</button>
-    <button class="btn ghost" id="lbNext" type="button">→</button>
-  </div>
-</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -487,15 +454,6 @@ const CASES = [
    ["Quality","<ul><li>Memory management checked with Valgrind.</li><li>Submitted via Git/GitHub.</li></ul>"]]}}
 ];
 
-const VB_SHOTS = [
- {src:"assets/voidbreaker/vb-hero.jpg",t:{fr:"Les 4 Survivants armés",en:"All 4 Armed Survivors"},d:{fr:"Vanguard (pistolets plasma), Wraith (arc cyber), Artificer (gantelets & halo) et Ronin (katana plasma) sur le dais Blender 5.3.",en:"Vanguard (plasma pistols), Wraith (cyber bow), Artificer (gauntlets & halo) and Ronin (plasma katana) on the Blender 5.3 Sanctuary Dais."}},
- {src:"assets/voidbreaker/vb-vfx.jpg",t:{fr:"Shaders VFX HLSL sur mesure",en:"Custom URP HLSL Combat VFX"},d:{fr:"Dôme hexagonal holographique du téléporteur, croissant plasma de Ronin, éclairs en chaîne, boules de feu volumétriques et pluie alien.",en:"Holographic hex-grid teleporter dome, Ronin crescent plasma slash, chain lightning, volumetric fireballs and alien rain."}},
- {src:"assets/voidbreaker/vb-bridge.jpg",t:{fr:"Monde 2 : Crystal Rift Canyon",en:"Stage 2: Crystal Rift Canyon"},d:{fr:"Pont énergétique biseauté modélisé dans Blender 5.3, sanctuaires, pads de saut et décors à 3 niveaux de LOD.",en:"Beveled Blender 5.3 Energy Bridge, shrines, jump pads and 3-level LODGroup crystal spires."}},
- {src:"assets/voidbreaker/vb-rigs.jpg",t:{fr:"Boss & ennemis riggés dans Blender",en:"Blender-Rigged Enemies & Bosses"},d:{fr:"Basalt Golem, Aegis Sentinel, Titan Construct et The Void Warden animés en temps réel (rigs 12 os, cycles walk & attack).",en:"Basalt Golem, Aegis Sentinel, Titan Construct and The Void Warden animated live (12-bone rigs, walk & attack clips)."}},
- {src:"assets/voidbreaker/vb-props.jpg",t:{fr:"Kit interactif Blender 5.3",en:"Blender 5.3 Hard-Surface Kit"},d:{fr:"Sanctuaires de Chance et de Sang, Imprimante d'objets 3D, drone compagnon et pad anti-gravité.",en:"Shrine of Chance, Shrine of Blood, 3D Item Printer, Companion Drone and anti-gravity Jump Pad."}},
- {src:"assets/voidbreaker/vb-world.jpg",t:{fr:"Monde 1 : Verdant Spire Meadows",en:"Stage 1: Verdant Spire Meadows"},d:{fr:"Terrain PBR Voronoi/FBM, flore GPU-instanciée, arche runique colossale et ciel planétaire.",en:"Procedural Voronoi/FBM PBR terrain, GPU-instanced alien grass, colossal runed arch and ringed planet skybox."}}
-];
-
 const GAL = [
  {f:"callig-sheet",c:{fr:"Le Calligraphe",en:"The Calligrapher"},n:{fr:"Boss du monde 1 · repos",en:"World 1 boss · idle"}},
  {f:"callig-atk",c:{fr:"Le Calligraphe",en:"The Calligrapher"},n:{fr:"Attaque au pinceau, avec une pause lisible",en:"Brush attack with a readable wind-up"},t:"1.3s"},
@@ -628,14 +586,6 @@ const casePage = c => {
   ${c.s[lang].map(([h,b])=>`<section><h3>${h}</h3>${b}</section>`).join("")}
  </div></section>
 
- ${c.id==="voidbreaker"?`<section class="band sec"><div class="wrap">
-  <h2>${t.vbGalT}</h2><p class="sub" style="margin-bottom:24px">${t.vbGalS}</p>
-  <div class="shot-gal">${VB_SHOTS.map((s,idx)=>`<figure class="shot-card" data-lb="${idx}" tabindex="0" role="button" aria-label="${L(s.t)}">
-   <img src="${s.src}" alt="${L(s.t)}" loading="lazy">
-   <figcaption>${L(s.t)}<small>${L(s.d)}</small></figcaption>
-  </figure>`).join("")}</div>
- </div></section>`:""}
-
  ${c.id==="enso"?`<section class="band sec"><div class="wrap">
   <h2>${t.galT}</h2><p class="sub" style="margin-bottom:22px">${t.galS}</p>
   <div class="gal">${GAL.map(g=>`<figure>${g.img?`<img class="still" src="assets/${g.img}.png" alt="${L(g.c)}">`:`<div class="spr" role="img" aria-label="${L(g.c)}" style="background-image:url(assets/${g.f}.png);${g.t?`--t:${g.t}`:""}"></div>`}<figcaption>${L(g.c)}<small>${L(g.n)}</small></figcaption></figure>`).join("")}</div>
@@ -646,34 +596,6 @@ const casePage = c => {
   <a class="btn main" href="#${nx.id}">${t.next.replace(" →","")} : ${L(nx.t)} →</a>
  </div></section>`;
 };
-
-/* ---------- Lightbox ---------- */
-const lb = document.getElementById("lightbox");
-const lbImg = document.getElementById("lbImg");
-const lbCap = document.getElementById("lbCap");
-const lbClose = document.getElementById("lbClose");
-let lbIdx = 0;
-
-const renderLb = () => {
-  const s = VB_SHOTS[lbIdx];
-  lbImg.src = s.src;
-  lbImg.alt = L(s.t);
-  lbCap.innerHTML = `${L(s.t)}<small>${L(s.d)}</small>`;
-  lbClose.textContent = T[lang].close;
-};
-const openLb = idx => { lbIdx = (idx + VB_SHOTS.length) % VB_SHOTS.length; renderLb(); lb.classList.add("open"); };
-const closeLb = () => lb.classList.remove("open");
-
-document.getElementById("lbPrev").addEventListener("click", () => openLb(lbIdx - 1));
-document.getElementById("lbNext").addEventListener("click", () => openLb(lbIdx + 1));
-lbClose.addEventListener("click", closeLb);
-lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
-document.addEventListener("keydown", e => {
-  if (!lb.classList.contains("open")) return;
-  if (e.key === "Escape") closeLb();
-  else if (e.key === "ArrowLeft") openLb(lbIdx - 1);
-  else if (e.key === "ArrowRight") openLb(lbIdx + 1);
-});
 
 /* ---------- Toast ---------- */
 const toastEl = document.getElementById("toast");
@@ -687,7 +609,6 @@ const showToast = msg => {
 
 /* ---------- Router ---------- */
 const route = () => {
-  closeLb();
   const h = location.hash.slice(1), c = byId(h);
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { el.textContent = T[lang][el.dataset.i]; });
@@ -709,16 +630,9 @@ const goSection = id => {
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]"); if (g) { goSection(g.dataset.go); return; }
   const cs = e.target.closest("[data-case]"); if (cs) { location.hash = cs.dataset.case; return; }
-  const lbt = e.target.closest("[data-lb]"); if (lbt) { openLb(Number(lbt.dataset.lb)); return; }
   if (e.target.id === "copyEmail") {
     if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(() => showToast(T[lang].copied));
     else showToast(EMAIL);
-  }
-});
-document.addEventListener("keydown", e => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-lb]")) {
-    e.preventDefault();
-    openLb(Number(e.target.dataset.lb));
   }
 });
 window.addEventListener("scroll", () => {
