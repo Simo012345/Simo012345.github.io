@@ -4,165 +4,298 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simo Alami — Portfolio</title>
-<meta name="description" content="Portfolio de Simo Alami, étudiant au bac en informatique à l'Université Laval : jeux vidéo, programmation graphique et projets logiciels.">
-<meta property="og:title" content="Simo Alami — Portfolio">
-<meta property="og:description" content="Jeux vidéo, programmation graphique et projets logiciels.">
-<meta property="og:image" content="assets/enso-menu3.png">
+<meta name="description" content="Portfolio de Simo Alami, étudiant en informatique à l'Université Laval : jeux vidéo 3D/2D, shaders HLSL/URP, programmation graphique, Unity 6, Unreal Engine 5 et C++/C#.">
+<meta property="og:title" content="Simo Alami — Game & Graphics Programmer">
+<meta property="og:description" content="VOIDBREAKER (Unity 6 URP / HLSL / Blender), ENSO, Last Bus Out (UE5 C++) et projets logiciels.">
+<meta property="og:image" content="assets/voidbreaker/vb-hero.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident, energetic, a game programmer's portfolio
-   IDEA: a neon night sign, the cyber-ronin world of ENSO
-   PICTURE: avatar in a spinning neon ring; real game art on every project
-   COLOUR and TYPE: near-black, cyan #3ee6ff + pink #ff3d81; Unbounded 800 + Inter
-   LAYOUT: home (hero, tech marquee, featured, other projects, skills, background) + one page per case study */
-:root{color-scheme:light dark;
---bg:light-dark(#f7f5f1,#0f0f10);--ink:light-dark(#151414,#efece6);--mute:light-dark(#5d5a55,#a6a199);
---line:light-dark(#dcd7cf,#2a2927);--card:light-dark(#ffffff,#18181a);--red:light-dark(#d7261e,#ff4f3f);
---redsoft:light-dark(#fbe4e1,#3a1714);--blk:light-dark(#151414,#efece6);--night:#121216;--paper:#efece6}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ===== Néon Nocturne — Game & Graphics Programmer Portfolio ===== */
+:root{
+  color-scheme:dark;
+  --bg:#07070c;
+  --bg2:#0b0c14;
+  --ink:#e9ecf5;
+  --mute:#9aa2b8;
+  --line:#1f2233;
+  --line-hi:#2f3550;
+  --card:#0f1019;
+  --card-hi:#141624;
+  --pink:#ff3d81;
+  --pink-soft:rgba(255,61,129,.14);
+  --cy:#3ee6ff;
+  --cy-soft:rgba(62,230,255,.12);
+  --night:#0b0c14;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;
+  overflow-x:clip;
+  background-image:
+    radial-gradient(900px 520px at 84% -6%, rgba(62,230,255,.09), transparent 62%),
+    radial-gradient(760px 460px at 8% 12%, rgba(255,61,129,.08), transparent 60%);
+}
 a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.band{padding:clamp(32px,4.5vw,72px) max(5vw,18px);position:relative}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em}
-h2{font-size:clamp(28px,3.4vw,36px);line-height:1.05;font-weight:800}
-h3{font-size:19px;line-height:1.25;font-weight:700}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
-.top>a{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:17px;text-decoration:none;min-height:44px;display:flex;align-items:center}
-.top nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.top nav button.nl{font:500 16px "IBM Plex Sans",system-ui,sans-serif;background:none;border:0;color:var(--ink);padding:10px 12px;border-radius:8px;cursor:pointer}
-.top nav button.nl:hover{background:var(--redsoft)}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:6px}
-.lang button{font:600 14px "IBM Plex Sans",system-ui,sans-serif;border:0;background:none;color:var(--mute);min-height:40px;padding:0 14px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--blk);color:var(--bg)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.role{color:var(--red);font-weight:600;margin:0 0 10px}
-.lead{font-size:17px;color:var(--mute);max-width:60ch;margin:16px 0 24px}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);text-decoration:none;font:600 16px "IBM Plex Sans",system-ui,sans-serif;background:none;color:var(--ink);cursor:pointer}
-.btn svg{width:18px;height:18px;flex:none}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.mail{margin-top:14px;color:var(--mute);font-size:15px}
-.art{aspect-ratio:1/1;max-height:520px;width:100%}
-.art svg{width:100%;height:100%;display:block}
-.logo{width:38px;height:38px;border-radius:50%;margin-right:10px;object-fit:cover;transition:transform .3s}
+
+h1,h2,h3,.xp b,.top>a{font-family:Unbounded,system-ui,sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.8vw,86px);line-height:.98;font-weight:800;letter-spacing:-.015em;color:#fff}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.08;font-weight:800;color:#fff}
+h3{font-size:19px;line-height:1.25;font-weight:700;color:#fff}
+
+/* Reading progress neon bar on case study pages */
+#readBar{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:20;
+  background:linear-gradient(90deg,var(--cy),var(--pink));
+  box-shadow:0 0 12px rgba(62,230,255,.6);
+  pointer-events:none;transition:width .08s linear;
+}
+
+/* Header */
+.top{
+  position:sticky;top:0;z-index:10;
+  background:rgba(7,7,12,.84);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px max(5vw,18px);
+  border-bottom:1px solid #14162a;
+}
+.top>a{
+  font-weight:800;font-size:17px;text-decoration:none;
+  min-height:44px;display:flex;align-items:center;color:#fff;
+}
+.logo{width:38px;height:38px;border-radius:50%;margin-right:10px;object-fit:cover;transition:transform .3s;border:1.5px solid rgba(62,230,255,.45)}
 #homeLink:hover .logo{animation:wiggle .6s ease-in-out}
-@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(8deg) scale(1.08)}}
-.art{position:relative}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.top nav button.nl{
+  font:500 15px Inter,system-ui,sans-serif;background:none;border:0;
+  color:#b8bfd3;padding:9px 12px;border-radius:9px;cursor:pointer;
+  transition:color .2s,background .2s;
+}
+.top nav button.nl:hover{background:rgba(62,230,255,.08);color:var(--cy)}
+.lang{display:inline-flex;border:1px solid #2c3146;border-radius:999px;overflow:hidden;margin-left:6px}
+.lang button{
+  font:600 13px "IBM Plex Mono",monospace;border:0;background:none;
+  color:var(--mute);min-height:36px;padding:0 13px;cursor:pointer;transition:background .2s,color .2s;
+}
+.lang button[aria-pressed=true]{background:var(--cy);color:#07070c}
+button:focus-visible,a:focus-visible{outline:2.5px solid var(--cy);outline-offset:2px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,56px);align-items:center}
+.role{color:var(--pink);font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:10px;font-size:15px}
+.role::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pink);flex:none;animation:pulse 1.8s infinite}
+.glow{animation:flick 7s infinite;text-shadow:0 0 26px rgba(62,230,255,.45)}
+.lead{font-size:17px;color:var(--mute);max-width:58ch;margin:18px 0 26px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 18px;border-radius:12px;
+  border:1.5px solid #2c3146;text-decoration:none;
+  font:600 15px Inter,system-ui,sans-serif;background:rgba(15,16,25,.7);
+  color:var(--ink);cursor:pointer;transition:background .22s,color .22s,border-color .22s,transform .18s;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{background:var(--cy);border-color:var(--cy);color:#07070c;transform:translateY(-1px)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#07070c;font-weight:700}
+.btn.main:hover{background:#fff;border-color:#fff;color:#07070c}
+.btn.ghost{border-color:#23273b;font-size:14px;min-height:38px;padding:0 13px;color:var(--mute)}
+.btn.ghost:hover{color:#07070c}
+
+.mail-row{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.mail-row a{color:var(--ink);text-decoration:none;border-bottom:1px dashed #3a4060;transition:color .2s,border-color .2s}
+.mail-row a:hover{color:var(--cy);border-color:var(--cy)}
+
+.art{aspect-ratio:1/1;max-height:480px;width:100%;position:relative}
 .bob{position:absolute;left:19%;top:19%;width:62%;height:62%;animation:bob 5s ease-in-out infinite}
-.bob img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-.art:hover .bob img{transform:rotate(-5deg) scale(1.04)}
-.art svg{position:absolute;inset:0;pointer-events:none}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.bob,#homeLink:hover .logo{animation:none}}
-.stroke{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.6s .2s cubic-bezier(.6,.1,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.stroke{animation:none;stroke-dashoffset:0}}
+.bob img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.art:hover .bob img{transform:rotate(-4deg) scale(1.04)}
+.ring{position:absolute;inset:6%;border-radius:50%;border:3px dashed var(--cy);opacity:.72;animation:spin 18s linear infinite}
+.halo{position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%;box-shadow:0 0 72px rgba(255,61,129,.48),0 0 0 2px rgba(255,61,129,.65)}
+
+/* Marquee */
+.marq{border-block:1px solid #14162a;padding:17px 0;overflow:hidden;white-space:nowrap;background:rgba(11,12,20,.65)}
+.marq div{display:inline-flex;gap:48px;font:600 20px Unbounded,system-ui,sans-serif;color:#3d4466;animation:marq 32s linear infinite}
+.marq .c{color:var(--cy)}.marq .p{color:var(--pink)}
+
+/* Sections & Featured Grid */
 .sec{border-top:1px solid var(--line)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.sub{color:var(--mute);margin:8px 0 0;max-width:60ch}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.fc{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
-.fc:hover{transform:translateY(-3px);border-color:var(--red)}
-.fc .pic{aspect-ratio:16/9;background:var(--night)}
-.fc .pic svg{width:100%;height:100%;display:block}
-.fc .txt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.fc p{margin:0;color:var(--mute)}
-.fc .more{margin-top:auto;padding-top:6px;color:var(--red);font-weight:600}
-.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.status{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--ink);white-space:nowrap}
-.status.wip{background:var(--redsoft);color:var(--red)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sub{color:var(--mute);margin:8px 0 0;max-width:62ch}
+
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fc{
+  display:flex;flex-direction:column;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;padding:0;color:var(--ink);font:inherit;cursor:pointer;
+  transition:transform .32s,border-color .32s,box-shadow .32s;
+}
+.fc:hover{transform:translateY(-5px);border-color:var(--cy);box-shadow:0 18px 42px rgba(0,0,0,.45),0 0 0 1px rgba(62,230,255,.22)}
+.fc .pic{aspect-ratio:16/9;background:var(--night);overflow:hidden;position:relative}
+.fc .pic>*{transition:transform .55s ease}
+.fc:hover .pic>*{transform:scale(1.05)}
+.fc .txt{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fc p{margin:0;color:var(--mute);font-size:15px}
+.fc .more{margin-top:auto;padding-top:8px;color:var(--cy);font-weight:600;font-size:15px}
+
+/* Full-width Flagship Spotlight Card for VOIDBREAKER */
+.fc.spotlight{
+  grid-column:1 / -1;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);
+  border-color:rgba(62,230,255,.35);
+  background:linear-gradient(135deg, rgba(15,18,32,.96), rgba(15,16,25,.98));
+  box-shadow:0 20px 50px rgba(0,0,0,.4), 0 0 35px rgba(62,230,255,.07);
+}
+.fc.spotlight .pic{aspect-ratio:16/9;height:100%}
+.fc.spotlight .txt{padding:28px 30px;justify-content:center}
+.fc.spotlight h3{font-size:clamp(22px,2.4vw,30px)}
+.fc.spotlight p{font-size:16px}
+.flag-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font:600 12px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--cy);background:var(--cy-soft);border:1px solid rgba(62,230,255,.3);
+  padding:4px 10px;border-radius:999px;width:fit-content;
+}
+
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-family:"IBM Plex Mono",monospace}
+.status{font:600 12px Inter,system-ui,sans-serif;padding:3px 10px;border-radius:999px;background:#1a1d2c;color:#c9cfe0;white-space:nowrap}
+.status.wip{background:var(--pink-soft);color:var(--pink)}
+.status.live{background:var(--cy-soft);color:var(--cy)}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.tags span{font:500 12.5px "IBM Plex Mono",monospace;padding:3px 9px;border:1px solid #282c42;border-radius:7px;color:#c0c7dc;background:rgba(255,255,255,.02)}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.card p{margin:0;color:var(--mute)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tags span{font-size:13px;padding:2px 9px;border:1px solid var(--line);border-radius:6px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
-.skills h3{font-size:16px;margin-bottom:10px;color:var(--red)}
-.ink{background:var(--blk);color:var(--bg)}
-.ink .mute{color:light-dark(#b9b4ab,#5d5a55)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:22px;display:flex;flex-direction:column;gap:9px;
+  transition:transform .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--line-hi)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .tags{margin-top:auto}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.skills>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.skills h3{font-size:15px;margin-bottom:10px;color:var(--cy)}
+.skills p{margin:0;color:var(--mute);font-size:15px}
+
+.ink{background:var(--bg2);color:var(--ink);border-top:1px solid #14162a}
+.ink .mute{color:#8b93ab}
 .xp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px}
-.xp div{padding:16px 0;border-top:1px solid light-dark(#3a3836,#c9c4bb)}
-.xp b{display:block;font-family:Archivo,system-ui,sans-serif;font-size:17px}
+.xp div{padding:18px 0;border-top:1px solid #23263a}
+.xp b{display:block;font-size:16px;color:#fff;margin-bottom:3px}
 .xp small{font-size:14px}
+
 footer{font-size:14px;color:var(--mute)}
-/* case study */
-.back{margin-bottom:22px}
-.chero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.chero .pic{border-radius:16px;overflow:hidden;background:var(--night);aspect-ratio:16/10}
-.chero .pic svg{width:100%;height:100%;display:block}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:20px 0 0;font-size:15px}
-.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:500}
+footer a{color:var(--ink);text-decoration:none}
+footer a:hover{color:var(--cy)}
+
+/* Case Study */
+.back{margin-bottom:24px}
+.chero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(22px,4vw,48px);align-items:center}
+.chero h1{font-size:clamp(32px,4.8vw,56px)}
+.chero .pic{border-radius:20px;overflow:hidden;background:var(--night);aspect-ratio:16/10;border:1px solid var(--line)}
+.chero .pic svg,.fc .pic svg{width:100%;height:100%;display:block}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:22px 0 0;font-size:15px}
+.facts dt{color:var(--mute);font-family:"IBM Plex Mono",monospace;font-size:13px;padding-top:2px}
+.facts dd{margin:0;font-weight:500;color:var(--ink)}
+
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
-.body section h3{margin-bottom:10px;font-size:21px}
-.body p{margin:0 0 10px;max-width:62ch}
-.body ul{margin:0;padding-left:20px}.body li{margin-bottom:6px;max-width:60ch}
-.note{background:var(--redsoft);border-radius:12px;padding:16px 18px;font-size:15px}
-.pic img{width:100%;height:100%;object-fit:cover;object-position:65% 50%;display:block;image-rendering:pixelated}
-.pic img.photo{image-rendering:auto;object-position:68% 0%}
+.body section{background:rgba(15,16,25,.55);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.body section h3{margin-bottom:12px;font-size:19px;color:var(--cy)}
+.body p{margin:0 0 10px;color:#cfd5e6}
+.body p:last-child{margin-bottom:0}
+.body ul{margin:0;padding-left:20px;color:#cfd5e6}
+.body li{margin-bottom:8px}
+
+/* Image rendering: crisp auto by default, pixelated ONLY on pixel art */
+.pic img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;image-rendering:auto}
+.pic img.pixel{image-rendering:pixelated;object-position:65% 50%}
+.pic img.photo-top{object-position:65% 15%}
+
+/* Galleries (Sprite gallery for ENSO + Screenshot gallery for VOIDBREAKER) */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
-.gal figure{margin:0;background:var(--night);border-radius:14px;padding:18px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.gal figcaption{color:#efece6;font-size:14px;text-align:center;line-height:1.35}.gal figcaption small{display:block;color:#a6a199;font-size:13px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gal figcaption{color:#efece6;font-size:14px;text-align:center;line-height:1.35}
+.gal figcaption small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .spr{--d:150px;width:var(--d);height:var(--d);background-repeat:no-repeat;background-size:calc(var(--d)*8) var(--d);image-rendering:pixelated;animation:play var(--t,1.1s) steps(8) infinite}
 .still{width:150px;height:150px;object-fit:contain;image-rendering:pixelated}
-@keyframes play{to{background-position:calc(var(--d)*-8) 0}}
-@media (prefers-reduced-motion:reduce){.spr{animation:none}}
-.credit{color:var(--mute);font-size:14px;margin:14px 0 0}
-.nextc{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:860px){.hero,.chero,.body{grid-template-columns:minmax(0,1fr)}.art{max-height:340px;order:-1;margin:0 auto;max-width:340px}.feat{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top nav button.nl{display:none}}
 
-/* ===== Option A — Néon nocturne ===== */
-html{overflow-x:clip}
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07070c;--ink:#e9ecf5;--mute:#9aa2b8;--line:#1f2233;--card:#0f1019;--red:#ff3d81;--redsoft:rgba(255,61,129,.14);--blk:#0f1019;--night:#0b0c14;--cy:#3ee6ff}
-body{font-family:Inter,system-ui,sans-serif}
-h1,h2,h3,.xp b,.top>a{font-family:Unbounded,system-ui,sans-serif}
-h1{font-size:clamp(40px,7vw,88px);line-height:.98;color:#fff}
-.chero h1{font-size:clamp(34px,5vw,60px)}
-h2{color:#fff}
-.top{background:rgba(7,7,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:#14162a}
-.top nav button.nl{color:#b8bfd3}.top nav button.nl:hover{background:none;color:var(--cy)}
-.lang{border-color:#2c3146}.lang button[aria-pressed=true]{background:var(--cy);color:#07070c}
-button:focus-visible,a:focus-visible{outline-color:var(--cy)}
-.role{display:flex;align-items:center;gap:10px}
-.role::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;animation:pulse 1.8s infinite}
-.glow{animation:flick 6s infinite;text-shadow:0 0 22px rgba(62,230,255,.5)}
-.btn{border-color:#2c3146;border-radius:12px;transition:background .25s,color .25s,border-color .25s}
-.btn:hover{background:var(--cy);border-color:var(--cy);color:#07070c}
-.btn.main{color:#07070c;font-weight:700}.btn.main:hover{background:#fff;border-color:#fff}
-.ring{position:absolute;inset:6%;border-radius:50%;border:3px dashed var(--cy);opacity:.75;animation:spin 16s linear infinite}
-.halo{position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%;box-shadow:0 0 70px rgba(255,61,129,.5),0 0 0 2px rgba(255,61,129,.6)}
-.bob img{box-shadow:none}
-.marq{border-block:1px solid #14162a;padding:18px 0;overflow:hidden;white-space:nowrap}
-.marq div{display:inline-flex;gap:48px;font:600 22px Unbounded,system-ui,sans-serif;color:#3a4060;animation:marq 30s linear infinite}
-.marq .c{color:var(--cy)}.marq .p{color:var(--red)}
-.fc,.card,.gal figure{background:var(--card);border-color:var(--line);border-radius:20px}
-.gal figure{border:1px solid var(--line)}
-.fc{transition:transform .35s,border-color .35s}.fc:hover{transform:translateY(-6px);border-color:var(--cy)}
-.fc .pic{overflow:hidden}.fc .pic>*{transition:transform .6s}.fc:hover .pic>*{transform:scale(1.06)}
-.card{transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-4px);border-color:#2f3550}
-.fc .more,.skills h3{color:var(--cy)}
-.status{background:#1a1d2c;color:#c9cfe0}.status.wip{background:var(--redsoft);color:var(--red)}
-.tags span{border-color:#2a2e44;color:#b8bfd3}
-.ink{background:#0b0c14;color:var(--ink);border-top:1px solid #14162a}
-.ink .mute{color:#8b93ab}.xp div{border-top-color:#23263a}.xp b{color:#fff}
-.chero .pic{border-radius:20px;border:1px solid var(--line)}
-.note{background:var(--redsoft)}
-.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes flick{0%,19%,21%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.shot-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.shot-card{
+  margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column;
+  transition:transform .28s,border-color .28s,box-shadow .28s;
+}
+.shot-card:hover{transform:translateY(-4px);border-color:var(--cy);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.shot-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .45s ease}
+.shot-card:hover img{transform:scale(1.03)}
+.shot-card figcaption{padding:14px 16px;font-size:14px;color:#fff;font-weight:600}
+.shot-card figcaption small{display:block;margin-top:4px;font-weight:400;color:var(--mute);font-size:13px;line-height:1.45}
+
+/* Lightbox modal */
+#lightbox{
+  position:fixed;inset:0;z-index:50;background:rgba(4,5,10,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;gap:14px;
+}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(1200px,94vw);max-height:78vh;border-radius:14px;border:1px solid rgba(62,230,255,.35);box-shadow:0 24px 60px rgba(0,0,0,.7)}
+#lbCap{color:#e9ecf5;font-size:15px;text-align:center;max-width:72ch}
+#lbCap small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.lb-bar{display:flex;gap:10px;align-items:center}
+
+/* Toast */
+#toast{
+  position:fixed;bottom:22px;right:22px;z-index:60;
+  background:#111424;border:1px solid var(--cy);color:#fff;
+  padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .22s,transform .22s;
+}
+#toast.show{opacity:1;transform:none}
+
+.nextc{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) both}
+
+@keyframes play{to{background-position:calc(var(--d)*-8) 0}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(8deg) scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes flick{0%,19%,21%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes marq{to{transform:translateX(-50%)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,61,129,.6)}70%{box-shadow:0 0 0 10px rgba(255,61,129,0)}}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.glow,.ring,.marq div,.role::before,.rise{animation:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,61,129,.65)}70%{box-shadow:0 0 0 10px rgba(255,61,129,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .glow,.ring,.marq div,.role::before,.rise,.bob,.spr,#homeLink:hover .logo{animation:none}
+}
+@media(max-width:920px){
+  .hero,.chero,.body,.fc.spotlight{grid-template-columns:minmax(0,1fr)}
+  .art{max-height:320px;order:-1;margin:0 auto;max-width:320px}
+  .feat{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .top{padding:8px 14px}
+  .top nav button.nl{font-size:13px;padding:7px 8px}
+  .fc.spotlight .txt{padding:20px}
+}
 </style>
 </head>
 <body>
+<div id="readBar" aria-hidden="true"></div>
 <header class="top">
   <a href="#" id="homeLink"><img class="logo" src="assets/avatar.jpg" alt="">Simo Alami</a>
   <nav>
@@ -175,80 +308,126 @@ button:focus-visible,a:focus-visible{outline-color:var(--cy)}
   </nav>
 </header>
 <main id="app"></main>
-<footer class="band sec"><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-  <span>Simo Alami · Lévis, QC · simo-can@outlook.com</span>
+<footer class="band sec"><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+  <span>Simo Alami · Lévis, QC · <a href="mailto:simo-can@outlook.com">simo-can@outlook.com</a></span>
   <span>Français · English · العربية</span>
 </div></footer>
 
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <img id="lbImg" src="" alt="">
+  <div id="lbCap"></div>
+  <div class="lb-bar">
+    <button class="btn ghost" id="lbPrev" type="button">←</button>
+    <button class="btn ghost" id="lbClose" type="button">Esc · Fermer</button>
+    <button class="btn ghost" id="lbNext" type="button">→</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
 {
-const GH = "https://github.com/Simo012345", LI = "https://www.linkedin.com/in/simoalami2";
+const GH = "https://github.com/Simo012345", LI = "https://www.linkedin.com/in/simoalami2", EMAIL = "simo-can@outlook.com";
+
 const T = {
- fr:{navP:"Projets",navS:"Compétences",navX:"Parcours",
-  role:"Étudiant au bac en informatique · Programmation de jeux et graphique",
-  lead:"Étudiant au baccalauréat en informatique à l'Université Laval, je construis des jeux, des outils et des systèmes en C++, C#, Python et JavaScript. Mon objectif : devenir programmeur graphique.",
-  see:"Voir les projets",cv:"CV (PDF)",cvf:"assets/CV_Simo_Alami_FR.pdf",mail:"Courriel",featT:"Projets phares",featS:"Les projets sur lesquels je travaille le plus, avec le détail de ce que je fais.",
-  otherT:"Autres projets",otherS:"Projets universitaires terminés.",skillsT:"Compétences",xpT:"Parcours",
-  inprog:"En cours",done:"Terminé",read:"Lire l'étude de cas →",back:"← Tous les projets",code:"Code sur GitHub",galT:"Art du jeu",galS:"Sprites et animations du jeu : boss, ennemis et tenues du héros selon le monde.",
-  role2:"Rôle",stack:"Technologies",when:"Période",ctx:"Contexte",next:"Projet suivant →",
-  sk:[["Langages","C#, C++, Python, JavaScript, SQL, HTML/CSS"],["Moteurs et outils","Unreal Engine 5, Unity 6, Visual Studio, Git/GitHub, Valgrind"],["Domaines","Gameplay et IA d'ennemis, structures de données, traitement de signal et ML, assurance qualité"],["Langues","Français et arabe (langues maternelles), anglais (avancé)"]]},
- en:{navP:"Projects",navS:"Skills",navX:"Background",
+ fr:{
+  navP:"Projets",navS:"Compétences",navX:"Parcours",
+  role:"Étudiant au bac en informatique · Programmation de jeux & graphique",
+  lead:"Étudiant au baccalauréat en informatique à l'Université Laval, je construis des jeux 3D/2D, des shaders HLSL/URP, des pipelines Blender et des systèmes temps réel en C++, C# et Python. Objectif : programmeur graphique.",
+  see:"Voir les projets",cv:"CV (PDF)",cvf:"assets/CV_Simo_Alami_FR.pdf",mail:"Courriel",copy:"Copier",copied:"Courriel copié !",
+  featT:"Projets phares",featS:"Mes projets principaux en jeux vidéo, shaders temps réel et IA appliquée, avec études de cas complètes.",
+  spotlight:"Projet phare · 3D Roguelike",
+  otherT:"Autres projets",otherS:"Projets universitaires et prototypes terminés.",
+  skillsT:"Compétences",xpT:"Parcours",
+  inprog:"En cours",playable:"Jouable · En cours",done:"Terminé",
+  read:"Lire l'étude de cas →",back:"← Tous les projets",code:"Code sur GitHub",
+  galT:"Art du jeu",galS:"Sprites et animations du jeu : boss, ennemis et tenues du héros selon le monde.",
+  vbGalT:"Captures en jeu (Unity 6 URP)",vbGalS:"Captures temps réel du jeu, des shaders HLSL, des mondes aliens et des assets modélisés/riggés dans Blender 5.3. Clique sur une image pour agrandir.",
+  role2:"Rôle",stack:"Technologies",when:"Période",ctx:"Contexte",next:"Projet suivant →",close:"Esc · Fermer",
+  marq:[["Unity 6 URP","c"],["HLSL Shaders","p"],["C++",""],["Unreal Engine 5","c"],["C#",""],["Blender 5.3","p"],["Python",""],["Multijoueur","c"],["3D Rigging & LODs","p"]],
+  sk:[
+    ["Langages & Shaders","C#, C++, HLSL (URP), Python, JavaScript, SQL, HTML/CSS"],
+    ["Moteurs & Pipeline 3D","Unity 6 (URP), Unreal Engine 5, Blender 5.3 (modélisation, rigging, LODs), Visual Studio, Git/GitHub, Valgrind"],
+    ["Spécialités","Programmation graphique & VFX, gameplay 3D/2D, IA d'ennemis & directeurs de spawn, structures de données, traitement du signal & ML, QA"],
+    ["Langues","Français et arabe (langues maternelles), anglais (avancé)"]
+  ]
+ },
+ en:{
+  navP:"Projects",navS:"Skills",navX:"Background",
   role:"Computer science student · Game & graphics programming",
-  lead:"Computer science student at Université Laval building games, tools and systems in C++, C#, Python and JavaScript. My goal: becoming a graphics programmer.",
-  see:"See projects",cv:"Resume (PDF)",cvf:"assets/CV_Simo_Alami_EN.pdf",mail:"Email",featT:"Featured projects",featS:"The projects I spend the most time on, with the detail of what I do.",
-  otherT:"Other projects",otherS:"Completed university projects.",skillsT:"Skills",xpT:"Background",
-  inprog:"In progress",done:"Completed",read:"Read the case study →",back:"← All projects",code:"Code on GitHub",galT:"Game art",galS:"Sprites and animations from the game: bosses, enemies and the hero's outfit for each world.",
-  role2:"Role",stack:"Stack",when:"When",ctx:"Context",next:"Next project →",
-  sk:[["Languages","C#, C++, Python, JavaScript, SQL, HTML/CSS"],["Engines & tools","Unreal Engine 5, Unity 6, Visual Studio, Git/GitHub, Valgrind"],["Areas","Gameplay and enemy AI, data structures, signal processing and ML, quality assurance"],["Spoken","French and Arabic (native), English (advanced)"]]}
+  lead:"Computer science student at Université Laval building 3D/2D games, custom HLSL/URP shaders, Blender pipelines and real-time systems in C++, C# and Python. Goal: graphics programmer.",
+  see:"See projects",cv:"Resume (PDF)",cvf:"assets/CV_Simo_Alami_EN.pdf",mail:"Email",copy:"Copy",copied:"Email copied!",
+  featT:"Featured projects",featS:"My main game, real-time shader and applied AI projects, each with a full case study.",
+  spotlight:"Flagship Project · 3D Roguelike",
+  otherT:"Other projects",otherS:"Completed university projects and prototypes.",
+  skillsT:"Skills",xpT:"Background",
+  inprog:"In progress",playable:"Playable · Active",done:"Completed",
+  read:"Read the case study →",back:"← All projects",code:"Code on GitHub",
+  galT:"Game art",galS:"Sprites and animations from the game: bosses, enemies and the hero's outfit for each world.",
+  vbGalT:"In-Game Captures (Unity 6 URP)",vbGalS:"Real-time captures of custom HLSL shaders, alien worlds, and Blender 5.3 sculpted/rigged assets. Click any shot to zoom.",
+  role2:"Role",stack:"Stack",when:"When",ctx:"Context",next:"Next project →",close:"Esc · Close",
+  marq:[["Unity 6 URP","c"],["HLSL Shaders","p"],["C++",""],["Unreal Engine 5","c"],["C#",""],["Blender 5.3","p"],["Python",""],["Multiplayer","c"],["3D Rigging & LODs","p"]],
+  sk:[
+    ["Languages & Shaders","C#, C++, HLSL (URP), Python, JavaScript, SQL, HTML/CSS"],
+    ["Engines & 3D Pipeline","Unity 6 (URP), Unreal Engine 5, Blender 5.3 (hard-surface, rigging, LODs), Visual Studio, Git/GitHub, Valgrind"],
+    ["Areas","Graphics & VFX programming, 3D/2D gameplay, enemy AI & spawn directors, data structures, signal processing & ML, QA"],
+    ["Spoken","French and Arabic (native), English (advanced)"]
+  ]
+ }
 };
 
 /* ---------- illustrations ---------- */
 const ART = {
- bus:()=>`<img class="photo" src="assets/lbo-cover.jpg" alt="Last Bus Out: a tall pale creature walking down a rainy night road, seen from the bus">`,
- enso:()=>`<img src="assets/enso-menu3.png" alt="ENSO main menu art: the ronin on a cliff between feudal Japan, fantasy and futuristic worlds">`,
- ensoOld:()=>`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="mn"><stop offset="0" stop-color="#fff7ea"/><stop offset=".6" stop-color="#f3e6cf"/><stop offset="1" stop-color="#f3e6cf" stop-opacity="0"/></radialGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16141d"/><stop offset="1" stop-color="#2a1d24"/></linearGradient></defs>
- <rect width="640" height="360" fill="url(#sk)"/><circle cx="470" cy="110" r="90" fill="url(#mn)" opacity=".35"/><circle cx="470" cy="110" r="56" fill="#f3e6cf"/>
- <path d="M0 250 Q120 230 220 250 T420 240 T640 255 V360 H0Z" fill="#3a2a33" opacity=".6"/>
- <path d="M300 360 V215 L340 195 L380 210 V360Z" fill="#0b0a0e"/>
- <g fill="#0b0a0e"><path d="M318 120 h44 l-6 8 h-32z"/><rect x="326" y="128" width="28" height="18"/><path d="M306 146 h68 l-9 10 h-50z"/><rect x="320" y="156" width="40" height="20"/><path d="M296 176 h88 l-11 12 h-66z"/><rect x="318" y="188" width="44" height="14"/></g>
- <path d="M340 104 v16" stroke="#0b0a0e" stroke-width="3"/>
- <rect x="336" y="162" width="8" height="10" fill="#d7261e"/>
- <path d="M0 300 C140 280 260 312 380 296 S560 286 640 300 V360 H0Z" fill="#0b0a0e"/>
- <g transform="translate(150 252)"><path d="M0 48 L6 18 Q10 4 20 4 Q30 4 32 18 L40 48Z" fill="#0b0a0e"/><circle cx="20" cy="0" r="9" fill="#0b0a0e"/><path d="M8 18 L-26 6" stroke="#0b0a0e" stroke-width="3" stroke-linecap="round"/><path d="M14 22 Q40 30 62 22" stroke="#d7261e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M32 14 L76 -8" stroke="#e9e4da" stroke-width="2.5" stroke-linecap="round"/></g>
- <g fill="#0b0a0e" opacity=".85">${[[90,90],[130,70],[560,200],[600,220],[240,60]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${3+i%2}" ry="${6+i%3}"/>`).join("")}</g></svg>`,
- busOld:()=>`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1214"/><stop offset="1" stop-color="#1b2224"/></linearGradient><radialGradient id="hl" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff4c9" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c9" stop-opacity="0"/></radialGradient></defs>
- <rect width="640" height="360" fill="url(#bs)"/>
- <g fill="#070a0b">${[[0,120,90,150],[100,90,70,180],[180,140,110,130],[420,100,80,170],[510,130,130,140]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join("")}</g>
- <g fill="#d7261e" opacity=".8"><rect x="120" y="120" width="10" height="12"/><rect x="450" y="150" width="10" height="12"/></g>
- <rect x="0" y="270" width="640" height="90" fill="#0a0d0e"/><g fill="#3a4245">${[40,140,240,340,440,540].map(x=>`<rect x="${x}" y="312" width="50" height="4"/>`).join("")}</g>
- <path d="M470 236 L640 200 V300 L470 268Z" fill="url(#hl)"/>
- <g transform="translate(250 196)"><rect width="230" height="80" rx="10" fill="#c9c2a8"/><rect y="56" width="230" height="10" fill="#8f2a22"/>
- ${[14,58,102,146].map(x=>`<rect x="${x}" y="12" width="36" height="30" rx="3" fill="#ffe7a3"/>`).join("")}<rect x="190" y="12" width="30" height="42" rx="3" fill="#ffe7a3" opacity=".7"/>
- <circle cx="50" cy="82" r="14" fill="#111"/><circle cx="180" cy="82" r="14" fill="#111"/></g>
- <g fill="#e9e4da">${[[120,250],[170,256]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="6"/><path d="M-5 6 L5 6 L8 26 L-8 26Z"/><path d="M-6 26 L-12 40 M6 26 L12 40" stroke="#e9e4da" stroke-width="4"/></g>`).join("")}</g>
- <g transform="translate(40 230)" opacity=".9"><path d="M0 60 Q4 0 14 0 Q24 0 28 60Z" fill="#000"/><circle cx="10" cy="14" r="2" fill="#d7261e"/><circle cx="18" cy="14" r="2" fill="#d7261e"/></g></svg>`,
+ voidbreaker:()=>`<img src="assets/voidbreaker/vb-hero.jpg" alt="VOIDBREAKER: four armed sci-fi Survivors standing on a glowing octagonal alien Sanctuary Dais in Unity 6 URP">`,
+ bus:()=>`<img class="photo-top" src="assets/lbo-cover.jpg" alt="Last Bus Out: a tall pale creature walking down a rainy night road, seen from the bus">`,
+ enso:()=>`<img class="pixel" src="assets/enso-menu3.png" alt="ENSO main menu art: the ronin on a cliff between feudal Japan, fantasy and futuristic worlds">`,
  emg:()=>{let a="",b="";for(let i=0;i<=120;i++){const x=40+i*4.7,n=Math.sin(i*1.7)*16+Math.sin(i*.37)*10+((i*37)%11-5)*2.2,g=(i>40&&i<75)?1:.25;a+=`${i?"L":"M"}${x.toFixed(1)} ${(110+n*g).toFixed(1)}`;b+=`${i?"L":"M"}${x.toFixed(1)} ${(220-Math.abs(Math.sin(i*.9))*(i>40&&i<75?38:6)).toFixed(1)}`}
-  return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#121216"/><g stroke="#2a2927">${[70,150,190,260].map(y=>`<path d="M40 ${y}H604"/>`).join("")}</g>
-  <path d="${a}" fill="none" stroke="#8b8781" stroke-width="2"/><path d="${b}" fill="none" stroke="#ff4f3f" stroke-width="2.5"/>
-  <rect x="228" y="54" width="166" height="214" fill="#ff4f3f" opacity=".08"/>
-  <g font-family="IBM Plex Mono,monospace" font-size="15" fill="#a6a199"><text x="40" y="46">raw EMG</text><text x="40" y="180">20–450 Hz + notch 60 Hz</text></g>
-  <g transform="translate(40 290)" font-family="IBM Plex Mono,monospace" font-size="15">${[["poing → gaz",1],["main → frein",0],["poignet → virage",0]].map(([t,on],i)=>`<rect x="${i*196}" y="0" width="184" height="40" rx="8" fill="${on?"#ff4f3f":"#232326"}"/><text x="${i*196+14}" y="25" fill="${on?"#fff":"#a6a199"}">${t}</text>`).join("")}</g></svg>`},
+  return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0b0c14"/><g stroke="#1f2233">${[70,150,190,260].map(y=>`<path d="M40 ${y}H604"/>`).join("")}</g>
+  <path d="${a}" fill="none" stroke="#6f7896" stroke-width="2"/><path d="${b}" fill="none" stroke="#3ee6ff" stroke-width="2.6"/>
+  <rect x="228" y="54" width="166" height="214" fill="#3ee6ff" opacity=".08"/>
+  <g font-family="IBM Plex Mono,monospace" font-size="14" fill="#9aa2b8"><text x="40" y="46">raw EMG</text><text x="40" y="180">20–450 Hz + notch 60 Hz</text></g>
+  <g transform="translate(40 290)" font-family="IBM Plex Mono,monospace" font-size="14">${[["fist → throttle",1],["hand → brake",0],["wrist → steer",0]].map(([t,on],i)=>`<rect x="${i*196}" y="0" width="184" height="40" rx="8" fill="${on?"#ff3d81":"#181a28"}"/><text x="${i*196+14}" y="25" fill="${on?"#07070c":"#9aa2b8"}" font-weight="${on?"700":"500"}">${t}</text>`).join("")}</g></svg>`},
  td:()=>{const P=[[0,2],[1,2],[2,2],[2,1],[3,1],[4,1],[5,1],[5,2],[5,3],[6,3],[7,3],[8,3],[8,2],[9,2]],k=new Set(P.map(p=>p+""));let c="";
-  for(let x=0;x<10;x++)for(let y=0;y<5;y++)c+=`<rect x="${70+x*50}" y="${55+y*50}" width="48" height="48" rx="4" fill="${k.has(x+","+y)?"#3a2a24":"#1d1d21"}"/>`;
-  const tw=[[1,1],[3,2],[4,0],[6,2],[7,4],[9,1]].map(([x,y])=>`<g transform="translate(${94+x*50} ${79+y*50})"><circle r="15" fill="#e9e4da"/><circle r="6" fill="#d7261e"/><circle r="60" fill="none" stroke="#e9e4da" stroke-opacity=".12"/></g>`).join("");
-  const en=[2,4.5,7,10].map(i=>{const p=P[Math.floor(i)];return `<circle cx="${95+p[0]*50}" cy="${80+p[1]*50}" r="9" fill="#ff4f3f"/>`}).join("");
-  return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#121216"/>${c}<path d="M${P.map(([x,y])=>`${95+x*50} ${80+y*50}`).join(" L")}" fill="none" stroke="#ff4f3f" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>${tw}${en}</svg>`},
+  for(let x=0;x<10;x++)for(let y=0;y<5;y++)c+=`<rect x="${70+x*50}" y="${55+y*50}" width="48" height="48" rx="6" fill="${k.has(x+","+y)?"#251b32":"#141624"}"/>`;
+  const tw=[[1,1],[3,2],[4,0],[6,2],[7,4],[9,1]].map(([x,y])=>`<g transform="translate(${94+x*50} ${79+y*50})"><circle r="15" fill="#e9ecf5"/><circle r="6" fill="#3ee6ff"/><circle r="60" fill="none" stroke="#3ee6ff" stroke-opacity=".14"/></g>`).join("");
+  const en=[2,4.5,7,10].map(i=>{const p=P[Math.floor(i)];return `<circle cx="${95+p[0]*50}" cy="${80+p[1]*50}" r="9" fill="#ff3d81"/>`}).join("");
+  return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0b0c14"/>${c}<path d="M${P.map(([x,y])=>`${95+x*50} ${80+y*50}`).join(" L")}" fill="none" stroke="#ff3d81" stroke-width="2" stroke-dasharray="6 6" opacity=".65"/>${tw}${en}</svg>`},
  avl:()=>{const N=[["mer",320,60,0],["calme",180,140,0],["vague",460,140,1],["abri",110,220,0],["doux",250,220,0],["port",400,220,0],["zénith",530,220,-1],["vent",500,300,0]],E=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[6,7]];
-  return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#121216"/>${E.map(([a,b])=>`<path d="M${N[a][1]} ${N[a][2]}L${N[b][1]} ${N[b][2]}" stroke="#5d5a55" stroke-width="2"/>`).join("")}
-  ${N.map(([t,x,y,bf])=>`<g transform="translate(${x} ${y})"><rect x="-44" y="-20" width="88" height="40" rx="20" fill="${bf?"#3a1714":"#232326"}" stroke="${bf?"#ff4f3f":"#3a3836"}"/><text text-anchor="middle" y="6" font-family="IBM Plex Mono,monospace" font-size="15" fill="#efece6">${t}</text><text x="40" y="-24" font-family="IBM Plex Mono,monospace" font-size="13" fill="${bf?"#ff4f3f":"#8b8781"}">${bf>0?"+":""}${bf}</text></g>`).join("")}</svg>`}
+  return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0b0c14"/>${E.map(([a,b])=>`<path d="M${N[a][1]} ${N[a][2]}L${N[b][1]} ${N[b][2]}" stroke="#343a54" stroke-width="2"/>`).join("")}
+  ${N.map(([t,x,y,bf])=>`<g transform="translate(${x} ${y})"><rect x="-44" y="-20" width="88" height="40" rx="20" fill="${bf?"rgba(255,61,129,.18)":"#141624"}" stroke="${bf?"#ff3d81":"#2c3146"}"/><text text-anchor="middle" y="6" font-family="IBM Plex Mono,monospace" font-size="15" fill="#e9ecf5">${t}</text><text x="40" y="-24" font-family="IBM Plex Mono,monospace" font-size="13" fill="${bf?"#3ee6ff":"#8b93ab"}">${bf>0?"+":""}${bf}</text></g>`).join("")}</svg>`}
 };
 
 /* ---------- content ---------- */
 const CASES = [
+ {id:"voidbreaker",art:"voidbreaker",t:"VOIDBREAKER",wip:2,spotlight:true,
+  when:{fr:"2026 · Prototype avancé",en:"2026 · Advanced prototype"},
+  ctx:{fr:"Projet personnel — Action Roguelike 3D inspiré de Risk of Rain 2",en:"Personal project — Risk of Rain 2-inspired 3D Action Roguelike"},
+  role:{fr:"Programmation gameplay, shaders HLSL/URP, pipeline Blender 5.3 & direction technique",en:"Gameplay programming, HLSL/URP shaders, Blender 5.3 pipeline & technical direction"},
+  stack:"Unity 6 (URP) · C# · HLSL · Blender 5.3 · PBR",
+  tags:["Unity 6 URP","HLSL Shaders","C#","Blender 5.3","3D Roguelike"],
+  pitch:{
+    fr:"Action roguelike 3D sci-fi à la troisième personne sur 5 mondes extraterrestres : 4 Survivants armés, shaders VFX HLSL sur mesure, chaînes d'effets cumulables, boss colossaux riggés dans Blender et boucle infinie.",
+    en:"Third-person 3D sci-fi action roguelike across 5 alien worlds: 4 armed Survivors, custom URP HLSL combat VFX, cascading item proc chains, Blender-rigged colossal bosses and endless looping."
+  },
+  s:{
+   fr:[
+    ["Boucle Roguelike & 4 Survivants","<p>Conçu autour du rythme addictif de <b>Risk of Rain 2</b> : la difficulté grimpe en continu pendant que le joueur explore, ouvre des coffres UES, active des Sanctuaires (Chance, Sang, Lunaire), échange ses objets sur des Imprimantes 3D et répare des drones alliés.</p><ul><li><b>4 Survivants jouables</b> avec kits distincts et armes 3D modélisées : <i>Vanguard</i> (pistolets plasma &amp; railgun), <i>Wraith</i> (arc cyber agile en sprint &amp; glaive), <i>Artificer</i> (jetpack de vol plané &amp; halo runique) et <i>Ronin</i> (katana plasma avec combo 3 coups Expose).</li><li><b>Directeur de spawn à crédits</b> (Fast Pack + Slow Horde), élites élémentaires et <b>25 objets empilables</b> à chaînes de procs en cascade (missiles ATG → foudre Tesla → explosions Gasoline) avec reliques 3D visibles sur le personnage.</li></ul>"],
+    ["Shaders HLSL & Rendu URP","<ul><li><b>5 shaders VFX HLSL écrits à la main</b> : dôme énergétique hexagonal holographique du téléporteur, croissant de slash plasma à érosion alpha, explosions volumétriques multicouches, faisceaux d'énergie / éclairs et rayons divins (god-rays) atmosphériques.</li><li><b>Terrain alien dual-scale PBR</b> (textures procédurales Voronoi + FBM, triplanar sans étirement sur les falaises) + shader <code>StylizedRimLit</code> à éclairage Fresnel pour une silhouette lisible dans le chaos des combats.</li><li><b>5 biomes à mécaniques propres</b> : bassin guérisseur (Monde 1), pylônes cristallins détonables (Monde 2), téléportation anti-chute &amp; courants ascendants (Monde 3), geysers de magma télégraphiés (Monde 4) et faible gravité lunaire + 4 piliers du Vide (Monde 5).</li></ul>"],
+    ["Pipeline Blender 5.3, Rigging & Optimisation","<ul><li><b>11 assets hard-surface biseautés</b> modélisés et exportés en FBX depuis Blender 5.3 : dais octogonal de sanctuaire, ponts énergétiques, pads de saut, sanctuaires, imprimante 3D, drones et 4 armes sci-fi montées sur les os de mains Humanoid.</li><li><b>Auto-rigging squelettique 12 os</b> (skinning par proxy voxel) avec cycles <i>walk</i> et <i>attack</i> sur <b>5/5 boss d'étape</b> et 5/6 ennemis aliens, plus BlendTree directionnel 2D (8 directions) + suivi de visée du haut du corps sur les Survivants.</li><li><b>Optimisation temps réel</b> : décimation LOD0/LOD1/LOD2 générée dans Blender et reliée à <b>638 LODGroups</b> dans Unity (-82 % de triangles à distance) + object pooling complet (projectiles, VFX, nombres de dégâts).</li></ul>"],
+    ["Game Feel, Boss & Audio Adaptatif","<ul><li><b>Game Feel calibré</b> : tremblement de caméra trauma² multi-fréquences en temps réel (décay fluide pendant les freezes), Hit-Stop protégé contre les chevauchements et nombres de dégâts colorés par source.</li><li><b>5 boss multi-phases</b> avec attaques télégraphiées au sol (laser oculaire traqueur, piliers sismiques, nova cristalline, rayons en parts de pizza du Void Warden) et surcharge Phase 2 sous 50 % PV.</li><li><b>Moteur audio 4 bus spatialisé</b> : SFX procéduraux stratifiés (bris de bouclier, coffres pneumatiques, cor de boss), filtre passe-bas dynamique à bas PV (&lt;28 %) et support drop-in pour pistes OST externes.</li></ul>"]
+   ],
+   en:[
+    ["Roguelike Loop & 4 Survivors","<p>Built around the escalating loop of <b>Risk of Rain 2</b>: difficulty scales continuously while you explore, open UES Supply Pods, gamble at Shrines (Chance, Blood, Lunar), trade gear at 3D Item Printers and repair orbiting ally drones.</p><ul><li><b>4 playable Survivors</b> with bespoke kits and sculpted 3D weapons: <i>Vanguard</i> (dual plasma pistols &amp; railgun), <i>Wraith</i> (agile sprint-firing cyber bow &amp; glaive), <i>Artificer</i> (hover jetpack &amp; arcane halo) and <i>Ronin</i> (plasma katana with 3-hit Expose finisher).</li><li><b>Dual Credit Spawn Director</b> (Fast Pack + Slow Horde), elemental elites and <b>25 stacking items</b> with cascading proc chains (ATG missiles → Tesla lightning → Gasoline blasts) and visible 3D orbiting item relics on the Survivor.</li></ul>"],
+    ["Custom HLSL Shaders & URP Rendering","<ul><li><b>5 hand-written URP HLSL VFX shaders</b>: holographic hex-grid teleporter holdout dome, alpha-eroding crescent plasma slashes, layered volumetric explosions, chain-lightning energy beams and atmospheric god-rays.</li><li><b>Painterly dual-scale PBR alien terrain</b> (procedural Voronoi + FBM maps, distance-faded triplanar cliffs) paired with a custom <code>StylizedRimLit</code> Fresnel shader for crisp combat readability.</li><li><b>5 biomes with signature mechanics</b>: healing alien spring (Stage 1), detonatable resonant crystal pylons (Stage 2), zero-fall-death phase warp &amp; updrafts (Stage 3), telegraphed magma geysers (Stage 4) and low-gravity lunar physics + 4 Void Pillars (Stage 5).</li></ul>"],
+    ["Blender 5.3 Pipeline, Rigging & Optimization","<ul><li><b>11 beveled multi-material hard-surface assets</b> built in Blender 5.3: octagonal Sanctuary Dais, Energy Bridges, Jump Pads, Shrines, 3D Item Printer, Companion Drone and 4 Survivor weapons mounted onto real Humanoid hand bones.</li><li><b>12-bone skeletal auto-rigging</b> (voxel-proxy skinning) with looping <i>walk</i> and <i>attack</i> clips for <b>all 5/5 stage bosses</b> and 5/6 alien enemies, plus a 2D Freeform Directional BlendTree &amp; upper-body crosshair aim-tracking on Survivors.</li><li><b>Real-time optimization</b>: Blender-generated LOD0/LOD1/LOD2 chains wired into <b>638 Unity LODGroups</b> (-82% distant triangles) alongside full object pooling for projectiles, VFX and floating damage numbers.</li></ul>"],
+    ["Game Feel, Boss Encounters & Adaptive Audio","<ul><li><b>Tuned Game Feel</b>: real-time trauma² summed-sine camera shake with roll (decays smoothly through freeze-frames), overlap-safe Hit-Stop and color-coded damage popups.</li><li><b>5 multi-phase stage bosses</b> with ground-telegraphed arena specials (tracking Titan eye-laser, seismic eruption pillars, Crystal Nova, Void Warden pizza-slice beams) and Phase 2 Overload Enrage below 50% HP.</li><li><b>4-bus spatialized audio engine</b>: layered procedural combat SFX (shield break, hydraulic chests, boss horn), dynamic low-HP low-pass filter sweep (&lt;28% HP) and drop-in OST override support.</li></ul>"]
+   ]
+  }
+ },
  {id:"enso",art:"enso",t:"ENSO",wip:1,when:{fr:"2026 – aujourd'hui",en:"2026 – present"},
   ctx:{fr:"Projet personnel, objectif sortie sur Steam",en:"Personal project, aiming for a Steam release"},
   role:{fr:"Créateur du projet : concept, game design, direction artistique",en:"Project creator: concept, game design, art direction"},
   stack:"Unity 6 · C# · 2D",
+  tags:["Unity 6","C#","2D Pixel Art","Metroidvania"],
   pitch:{fr:"Jeu d'action-plateforme 2D : un ronin d'encre traverse des mondes à thème et affronte des boss rapides et exigeants.",en:"2D action platformer: an ink ronin crosses themed worlds and faces fast, demanding bosses."},
   s:{fr:[["Le concept","<p>ENSO mélange l'exploration d'un Metroidvania et des combats de boss exigeants, entre Hollow Knight, Dead Cells et Sekiro. Les attaques sont lisibles mais rapides : le joueur doit esquiver ou parer au bon moment.</p><p>Chaque monde a son thème, ses ennemis et ses pouvoirs : Japon féodal de nuit, fantaisie, futuriste.</p>"],
    ["Combat et ennemis","<ul><li>Parade au katana et dash qui traverse les ennemis.</li><li>Ennemis à comportement distinct : un porteur de bouclier invulnérable de face, à contourner par un dash ; un ennemi lourd plus lent et plus résistant ; un clan de ninjas d'encre et des yōkai.</li><li>Boss du premier monde, le Calligraphe : des gouttes d'encre tombent pendant qu'il attaque, il faut gérer les deux à la fois.</li></ul>"],
@@ -262,6 +441,7 @@ const CASES = [
   ctx:{fr:"Projet personnel, game design document rédigé",en:"Personal project, game design document written"},
   role:{fr:"Créateur du projet : concept, game design, direction technique",en:"Project creator: concept, game design, technical direction"},
   stack:"Unreal Engine 5 · C++ · Steam · Git",
+  tags:["Unreal Engine 5","C++","Co-op Horror","Steam"],
   pitch:{fr:"Jeu coopératif d'horreur et d'extraction pour 2 à 4 joueurs : un bus qui ne s'arrête jamais, des bâtiments à piller avant qu'il ne parte.",en:"Co-op horror extraction game for 2–4 players: a bus that never stops, and buildings to loot before it's gone."},
   s:{fr:[["Le concept","<p>Inspiré de Lethal Company et R.E.P.O. Le bus roule sans jamais s'arrêter. L'équipe saute dehors, pille un bâtiment et doit rattraper le bus avant d'être distancée, ou rattrapée par ce qui rôde.</p>"],
    ["Ennemis à mécaniques","<ul><li>Chaque ennemi a une règle que les joueurs apprennent : un ennemi sourd, des lasers à éviter en s'accroupissant ou en sautant.</li><li>Des poursuivants harcèlent les coureurs sur le chemin du retour vers le bus.</li><li>Objectif : des ennemis qui font vraiment peur.</li></ul>"],
@@ -275,6 +455,7 @@ const CASES = [
   ctx:{fr:"Club d'IA de l'Université Laval (CIA), avec le VAUL",en:"Université Laval AI Club (CIA), with VAUL"},
   role:{fr:"Membre de l'équipe, pipeline de traitement du signal",en:"Team member, signal processing pipeline"},
   stack:"Python · scikit-learn · libEMG · LDA",
+  tags:["Python","libEMG","ML / LDA","1st Place STEM"],
   pitch:{fr:"Conduire une voiture de course avec des gestes de la main, captés par un brassard EMG et classés en temps réel. 1re place à l'événement STEM de Bentley.",en:"Driving a race car with hand gestures, captured by an EMG armband and classified in real time. 1st place at Bentley's STEM event."},
   s:{fr:[["Le défi","<p>Transformer l'activité électrique des muscles de l'avant-bras en commandes de conduite assez fiables et rapides pour piloter, d'abord dans TrackMania, puis sur une vraie voiture F1 Tenth.</p>"],
    ["Le pipeline","<ul><li>Collecte de données avec un brassard EMG sans fil.</li><li>Filtrage : coupe-bande 60 Hz contre le bruit électrique, passe-bande 20–450 Hz.</li><li>Extraction de caractéristiques puis classification par LDA (libEMG, scikit-learn).</li><li>Conversion en commandes de manette virtuelle.</li></ul>"],
@@ -286,6 +467,7 @@ const CASES = [
    ["What I take from it","<ul><li>Teamwork on an applied research project.</li><li>Real-time constraints: latency, noise, classifier robustness.</li></ul>"]]}},
  {id:"tower-defense",art:"td",t:{fr:"Jeu Tower Defense",en:"Tower Defense Game"},when:{fr:"Octobre 2025",en:"October 2025"},
   ctx:{fr:"UQAR, projet académique",en:"UQAR, academic project"},role:{fr:"Conception et programmation",en:"Design and programming"},stack:"C#",
+  tags:["C#","Pathfinding","Game Loop"],
   pitch:{fr:"Un Tower Defense complet : vagues d'ennemis, recherche de chemin, ressources et équilibrage.",en:"A complete Tower Defense: enemy waves, pathfinding, resources and balancing."},
   s:{fr:[["Le jeu","<p>Le joueur place des tours le long du chemin des ennemis et gère ses ressources entre les vagues.</p>"],
    ["Ce que j'ai programmé","<ul><li>Gestion des vagues d'ennemis.</li><li>Recherche de chemin des ennemis.</li><li>Système de ressources pour construire les tours.</li></ul>"],
@@ -295,6 +477,7 @@ const CASES = [
    ["Balancing and performance","<ul><li>Tuning difficulty across waves.</li><li>Optimisation to keep the game smooth in real time as enemies pile up.</li></ul>"]]}},
  {id:"avl",art:"avl",t:{fr:"Dictionnaire de synonymes — arbre AVL",en:"Synonym Dictionary — AVL Tree"},when:{fr:"Hiver 2026",en:"Winter 2026"},
   ctx:{fr:"IFT-2008 Structures de données, Université Laval",en:"IFT-2008 Data Structures, Université Laval"},role:{fr:"Conception et implémentation",en:"Design and implementation"},stack:"C++ · Valgrind · Git",
+  tags:["C++","AVL Tree","Valgrind"],
   pitch:{fr:"Un dictionnaire de synonymes sur un arbre AVL auto-équilibré, avec recherche de mots proches.",en:"A synonym dictionary on a self-balancing AVL tree, with near-word search."},
   s:{fr:[["Le problème","<p>Stocker un dictionnaire et ses synonymes pour que la recherche reste rapide, même quand on ajoute beaucoup de mots.</p>"],
    ["La solution","<ul><li>Arbre AVL : rotations après chaque insertion pour garder l'arbre équilibré et les recherches en O(log n).</li><li>Recherche de mots proches avec une similarité basée sur la distance de Levenshtein.</li></ul>"],
@@ -303,6 +486,16 @@ const CASES = [
    ["The solution","<ul><li>AVL tree: rotations after each insertion keep the tree balanced and lookups at O(log n).</li><li>Near-word search using Levenshtein-distance similarity.</li></ul>"],
    ["Quality","<ul><li>Memory management checked with Valgrind.</li><li>Submitted via Git/GitHub.</li></ul>"]]}}
 ];
+
+const VB_SHOTS = [
+ {src:"assets/voidbreaker/vb-hero.jpg",t:{fr:"Les 4 Survivants armés",en:"All 4 Armed Survivors"},d:{fr:"Vanguard (pistolets plasma), Wraith (arc cyber), Artificer (gantelets & halo) et Ronin (katana plasma) sur le dais Blender 5.3.",en:"Vanguard (plasma pistols), Wraith (cyber bow), Artificer (gauntlets & halo) and Ronin (plasma katana) on the Blender 5.3 Sanctuary Dais."}},
+ {src:"assets/voidbreaker/vb-vfx.jpg",t:{fr:"Shaders VFX HLSL sur mesure",en:"Custom URP HLSL Combat VFX"},d:{fr:"Dôme hexagonal holographique du téléporteur, croissant plasma de Ronin, éclairs en chaîne, boules de feu volumétriques et pluie alien.",en:"Holographic hex-grid teleporter dome, Ronin crescent plasma slash, chain lightning, volumetric fireballs and alien rain."}},
+ {src:"assets/voidbreaker/vb-bridge.jpg",t:{fr:"Monde 2 : Crystal Rift Canyon",en:"Stage 2: Crystal Rift Canyon"},d:{fr:"Pont énergétique biseauté modélisé dans Blender 5.3, sanctuaires, pads de saut et décors à 3 niveaux de LOD.",en:"Beveled Blender 5.3 Energy Bridge, shrines, jump pads and 3-level LODGroup crystal spires."}},
+ {src:"assets/voidbreaker/vb-rigs.jpg",t:{fr:"Boss & ennemis riggés dans Blender",en:"Blender-Rigged Enemies & Bosses"},d:{fr:"Basalt Golem, Aegis Sentinel, Titan Construct et The Void Warden animés en temps réel (rigs 12 os, cycles walk & attack).",en:"Basalt Golem, Aegis Sentinel, Titan Construct and The Void Warden animated live (12-bone rigs, walk & attack clips)."}},
+ {src:"assets/voidbreaker/vb-props.jpg",t:{fr:"Kit interactif Blender 5.3",en:"Blender 5.3 Hard-Surface Kit"},d:{fr:"Sanctuaires de Chance et de Sang, Imprimante d'objets 3D, drone compagnon et pad anti-gravité.",en:"Shrine of Chance, Shrine of Blood, 3D Item Printer, Companion Drone and anti-gravity Jump Pad."}},
+ {src:"assets/voidbreaker/vb-world.jpg",t:{fr:"Monde 1 : Verdant Spire Meadows",en:"Stage 1: Verdant Spire Meadows"},d:{fr:"Terrain PBR Voronoi/FBM, flore GPU-instanciée, arche runique colossale et ciel planétaire.",en:"Procedural Voronoi/FBM PBR terrain, GPU-instanced alien grass, colossal runed arch and ringed planet skybox."}}
+];
+
 const GAL = [
  {f:"callig-sheet",c:{fr:"Le Calligraphe",en:"The Calligrapher"},n:{fr:"Boss du monde 1 · repos",en:"World 1 boss · idle"}},
  {f:"callig-atk",c:{fr:"Le Calligraphe",en:"The Calligrapher"},n:{fr:"Attaque au pinceau, avec une pause lisible",en:"Brush attack with a readable wind-up"},t:"1.3s"},
@@ -314,7 +507,8 @@ const GAL = [
  {f:"cronin-sheet",c:"Cyber-ronin",n:{fr:"Tenue du héros · futuriste",en:"Hero outfit · futuristic"}},
  {f:"monitor-sheet",c:{fr:"L'Œil-écran",en:"The Monitor Eye"},n:{fr:"Boss · futuriste",en:"Boss · futuristic"}}
 ];
-const FEAT = ["enso","last-bus-out","f1-jedi","tower-defense"];
+
+const FEAT = ["voidbreaker","enso","last-bus-out","f1-jedi","tower-defense"];
 const OTHER = [
  {t:{fr:"Dictionnaire de synonymes — AVL",en:"Synonym Dictionary — AVL"},id:"avl",when:{fr:"Hiver 2026",en:"Winter 2026"},d:{fr:"Arbre AVL auto-équilibré en C++, recherche par similarité de Levenshtein.",en:"Self-balancing AVL tree in C++, Levenshtein similarity search."},tags:["C++","Valgrind"]},
  {t:{fr:"Gestion d'un marché public",en:"Public Market Management"},when:{fr:"Hiver 2026",en:"Winter 2026"},d:{fr:"IFT-1004 : système de gestion d'un marché public en Python orienté objet.",en:"IFT-1004: public market management system in object-oriented Python."},tags:["Python","POO"]},
@@ -330,84 +524,214 @@ const XP = [
  {t:{fr:"Baccalauréat en informatique",en:"B.Sc. Computer Science"},o:"UQAR",w:"2024–2025"},
  {t:{fr:"DEP Soutien informatique",en:"Vocational Diploma, IT Support"},o:"Institut Teccart",w:"2019–2021"}
 ];
-const ICON = {gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>',
- li:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>'};
+const ICON = {
+ gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>',
+ li:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>'
+};
 
 let lang = "fr";
 try{ lang = localStorage.getItem("simo-lang") || "fr" }catch(e){}
 const L = v => typeof v === "string" ? v : v[lang];
 const app = document.getElementById("app");
+const readBar = document.getElementById("readBar");
 const byId = id => CASES.find(c => c.id === id);
 const enArt = a => ART[a]();
+const statusBadge = (wip, t) => wip === 2
+  ? `<span class="status live">${t.playable}</span>`
+  : `<span class="status${wip?" wip":""}">${wip?t.inprog:t.done}</span>`;
 
-const MARQ = [["C++",""],["Unreal Engine 5","c"],["Unity 6",""],["C#","p"],["Python",""],["JavaScript",""],["Multijoueur","c"],["Git",""],["Traitement du signal","p"]].map(([t,c])=>`<span class="${c}">${t}</span>`).join("");
 const heroSvg = `<div class="ring"></div><div class="halo"></div><div class="bob"><img src="assets/avatar.jpg" alt="Portrait illustré de Simo Alami"></div>`;
 
-const home = () => { const t = T[lang]; return `
+const home = () => {
+ const t = T[lang];
+ const marqHtml = t.marq.map(([lbl,cls])=>`<span class="${cls}">${lbl}</span>`).join("");
+ return `
  <section class="band"><div class="wrap hero"><div>
-  <div class="rise"><p class="role">${t.role}</p><h1 class="glow">Simo<br>Alami</h1><p class="lead">${t.lead}</p>
-  <div class="links"><button class="btn main" data-go="projets">${t.see}</button>
-   <a class="btn" href="${t.cvf}" target="_blank" rel="noopener">${t.cv}</a>
-   <a class="btn" href="${GH}" target="_blank" rel="noopener">${ICON.gh}GitHub</a>
-   <a class="btn" href="${LI}" target="_blank" rel="noopener">${ICON.li}LinkedIn</a></div>
-  <p class="mail">${t.mail} : simo-can@outlook.com</p></div></div>
-  <div class="art">${heroSvg}</div></div></section>
- <div class="marq" aria-hidden="true"><div>${MARQ}${MARQ}</div></div>
+  <div class="rise">
+   <p class="role">${t.role}</p>
+   <h1 class="glow">Simo<br>Alami</h1>
+   <p class="lead">${t.lead}</p>
+   <div class="links">
+    <button class="btn main" data-go="projets">${t.see}</button>
+    <a class="btn" href="${t.cvf}" target="_blank" rel="noopener">${t.cv}</a>
+    <a class="btn" href="${GH}" target="_blank" rel="noopener">${ICON.gh}GitHub</a>
+    <a class="btn" href="${LI}" target="_blank" rel="noopener">${ICON.li}LinkedIn</a>
+   </div>
+   <div class="mail-row">
+    <span>${t.mail} : <a href="mailto:${EMAIL}">${EMAIL}</a></span>
+    <button class="btn ghost" type="button" id="copyEmail">${t.copy}</button>
+   </div>
+  </div></div>
+  <div class="art">${heroSvg}</div>
+ </div></section>
+
+ <div class="marq" aria-hidden="true"><div>${marqHtml}${marqHtml}</div></div>
+
  <section class="band sec" id="projets"><div class="wrap">
   <div class="head"><div><h2>${t.featT}</h2><p class="sub">${t.featS}</p></div></div>
-  <div class="feat">${FEAT.map(id=>{const c=byId(id);return `<button class="fc" data-case="${id}"><div class="pic">${enArt(c.art)}</div><div class="txt">
-   <div class="meta"><span>${L(c.when)}</span><span class="status${c.wip?" wip":""}">${c.wip?t.inprog:t.done}</span></div>
-   <h3>${L(c.t)}</h3><p>${L(c.pitch)}</p><span class="more">${t.read}</span></div></button>`}).join("")}</div>
+  <div class="feat">${FEAT.map(id=>{
+    const c = byId(id);
+    return `<button class="fc${c.spotlight?" spotlight":""}" data-case="${id}">
+      <div class="pic">${enArt(c.art)}</div>
+      <div class="txt">
+        ${c.spotlight?`<span class="flag-badge">★ ${t.spotlight}</span>`:""}
+        <div class="meta"><span>${L(c.when)}</span>${statusBadge(c.wip,t)}</div>
+        <h3>${L(c.t)}</h3>
+        <p>${L(c.pitch)}</p>
+        ${c.tags?`<div class="tags">${c.tags.map(x=>`<span>${x}</span>`).join("")}</div>`:""}
+        <span class="more">${t.read}</span>
+      </div>
+    </button>`;
+  }).join("")}</div>
  </div></section>
+
  <section class="band sec"><div class="wrap">
   <div class="head"><div><h2>${t.otherT}</h2><p class="sub">${t.otherS}</p></div></div>
-  <div class="grid">${OTHER.map(p=>`<article class="card"><div class="meta"><span>${L(p.when)}</span><span class="status">${t.done}</span></div>
-   <h3>${L(p.t)}</h3><p>${L(p.d)}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join("")}</div>
-   ${p.id?`<a href="#${p.id}" style="color:var(--red);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">${t.read}</a>`:""}</article>`).join("")}</div>
+  <div class="grid">${OTHER.map(p=>`<article class="card">
+   <div class="meta"><span>${L(p.when)}</span><span class="status">${t.done}</span></div>
+   <h3>${L(p.t)}</h3><p>${L(p.d)}</p>
+   <div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join("")}</div>
+   ${p.id?`<a href="#${p.id}" style="color:var(--cy);font-weight:600;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;margin-top:4px">${t.read}</a>`:""}
+  </article>`).join("")}</div>
  </div></section>
- <section class="band sec" id="competences"><div class="wrap"><h2 style="margin-bottom:22px">${t.skillsT}</h2>
-  <div class="skills">${t.sk.map(([h,v])=>`<div><h3>${h}</h3><p style="margin:0">${v}</p></div>`).join("")}</div></div></section>
- <section class="band ink" id="parcours"><div class="wrap"><h2 style="margin-bottom:20px">${t.xpT}</h2>
-  <div class="xp">${XP.map(x=>`<div><b>${L(x.t)}</b><small class="mute">${x.o} · ${x.w}</small></div>`).join("")}</div></div></section>`};
 
-const casePage = c => { const t = T[lang], i = CASES.indexOf(c), nx = CASES[(i+1)%CASES.length]; return `
+ <section class="band sec" id="competences"><div class="wrap">
+  <h2 style="margin-bottom:24px">${t.skillsT}</h2>
+  <div class="skills">${t.sk.map(([h,v])=>`<div><h3>${h}</h3><p>${v}</p></div>`).join("")}</div>
+ </div></section>
+
+ <section class="band ink" id="parcours"><div class="wrap">
+  <h2 style="margin-bottom:22px">${t.xpT}</h2>
+  <div class="xp">${XP.map(x=>`<div><b>${L(x.t)}</b><small class="mute">${x.o} · ${x.w}</small></div>`).join("")}</div>
+ </div></section>`;
+};
+
+const casePage = c => {
+ const t = T[lang], i = CASES.indexOf(c), nx = CASES[(i+1)%CASES.length];
+ return `
  <section class="band"><div class="wrap">
   <a class="btn back" href="#">${t.back}</a>
   <div class="chero"><div>
-   <span class="status${c.wip?" wip":""}">${c.wip?t.inprog:t.done}</span>
-   <h1 style="margin-top:12px">${L(c.t)}</h1><p class="lead" style="margin-bottom:0">${L(c.pitch)}</p>
-   <dl class="facts"><dt>${t.ctx}</dt><dd>${L(c.ctx)}</dd><dt>${t.role2}</dt><dd>${L(c.role)}</dd><dt>${t.stack}</dt><dd>${c.stack}</dd><dt>${t.when}</dt><dd>${L(c.when)}</dd></dl>
+   ${statusBadge(c.wip,t)}
+   <h1 style="margin-top:14px">${L(c.t)}</h1>
+   <p class="lead" style="margin-bottom:0">${L(c.pitch)}</p>
+   <dl class="facts">
+    <dt>${t.ctx}</dt><dd>${L(c.ctx)}</dd>
+    <dt>${t.role2}</dt><dd>${L(c.role)}</dd>
+    <dt>${t.stack}</dt><dd>${c.stack}</dd>
+    <dt>${t.when}</dt><dd>${L(c.when)}</dd>
+   </dl>
   </div><div class="pic">${enArt(c.art)}</div></div>
  </div></section>
- <section class="band sec"><div class="wrap body">${c.s[lang].map(([h,b])=>`<section><h3>${h}</h3>${b}</section>`).join("")}</div></section>
- ${c.id==="enso"?`<section class="band sec"><div class="wrap"><h2>${t.galT}</h2><p class="sub" style="margin-bottom:22px">${t.galS}</p>
-  <div class="gal">${GAL.map(g=>`<figure>${g.img?`<img class="still" src="assets/${g.img}.png" alt="${L(g.c)}">`:`<div class="spr" role="img" aria-label="${L(g.c)}" style="background-image:url(assets/${g.f}.png);${g.t?`--t:${g.t}`:""}"></div>`}<figcaption>${L(g.c)}<small>${L(g.n)}</small></figcaption></figure>`).join("")}</div></div></section>`:""}
+
+ <section class="band sec"><div class="wrap body">
+  ${c.s[lang].map(([h,b])=>`<section><h3>${h}</h3>${b}</section>`).join("")}
+ </div></section>
+
+ ${c.id==="voidbreaker"?`<section class="band sec"><div class="wrap">
+  <h2>${t.vbGalT}</h2><p class="sub" style="margin-bottom:24px">${t.vbGalS}</p>
+  <div class="shot-gal">${VB_SHOTS.map((s,idx)=>`<figure class="shot-card" data-lb="${idx}" tabindex="0" role="button" aria-label="${L(s.t)}">
+   <img src="${s.src}" alt="${L(s.t)}" loading="lazy">
+   <figcaption>${L(s.t)}<small>${L(s.d)}</small></figcaption>
+  </figure>`).join("")}</div>
+ </div></section>`:""}
+
+ ${c.id==="enso"?`<section class="band sec"><div class="wrap">
+  <h2>${t.galT}</h2><p class="sub" style="margin-bottom:22px">${t.galS}</p>
+  <div class="gal">${GAL.map(g=>`<figure>${g.img?`<img class="still" src="assets/${g.img}.png" alt="${L(g.c)}">`:`<div class="spr" role="img" aria-label="${L(g.c)}" style="background-image:url(assets/${g.f}.png);${g.t?`--t:${g.t}`:""}"></div>`}<figcaption>${L(g.c)}<small>${L(g.n)}</small></figcaption></figure>`).join("")}</div>
+ </div></section>`:""}
+
  <section class="band sec"><div class="wrap nextc">
   <a class="btn" href="${GH}" target="_blank" rel="noopener">${ICON.gh}${t.code}</a>
   <a class="btn main" href="#${nx.id}">${t.next.replace(" →","")} : ${L(nx.t)} →</a>
- </div></section>`};
+ </div></section>`;
+};
 
+/* ---------- Lightbox ---------- */
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+const lbClose = document.getElementById("lbClose");
+let lbIdx = 0;
+
+const renderLb = () => {
+  const s = VB_SHOTS[lbIdx];
+  lbImg.src = s.src;
+  lbImg.alt = L(s.t);
+  lbCap.innerHTML = `${L(s.t)}<small>${L(s.d)}</small>`;
+  lbClose.textContent = T[lang].close;
+};
+const openLb = idx => { lbIdx = (idx + VB_SHOTS.length) % VB_SHOTS.length; renderLb(); lb.classList.add("open"); };
+const closeLb = () => lb.classList.remove("open");
+
+document.getElementById("lbPrev").addEventListener("click", () => openLb(lbIdx - 1));
+document.getElementById("lbNext").addEventListener("click", () => openLb(lbIdx + 1));
+lbClose.addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  else if (e.key === "ArrowLeft") openLb(lbIdx - 1);
+  else if (e.key === "ArrowRight") openLb(lbIdx + 1);
+});
+
+/* ---------- Toast ---------- */
+const toastEl = document.getElementById("toast");
+let toastTimer;
+const showToast = msg => {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+};
+
+/* ---------- Router ---------- */
 const route = () => {
+  closeLb();
   const h = location.hash.slice(1), c = byId(h);
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = T[lang][el.dataset.i] });
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = T[lang][el.dataset.i]; });
   document.getElementById("fr").setAttribute("aria-pressed", lang==="fr");
   document.getElementById("en").setAttribute("aria-pressed", lang==="en");
   app.innerHTML = c ? casePage(c) : home();
   document.title = c ? `${L(c.t)} — Simo Alami` : "Simo Alami — Portfolio";
-  if (c) window.scrollTo(0,0);
+  readBar.style.width = "0";
+  if (c) window.scrollTo(0, 0);
   else if (h && document.getElementById(h)) document.getElementById(h).scrollIntoView();
 };
+
 const goSection = id => {
   if (byId(location.hash.slice(1))) { location.hash = id; return; }
-  const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 };
+
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]"); if (g) { goSection(g.dataset.go); return; }
-  const cs = e.target.closest("[data-case]"); if (cs) { location.hash = cs.dataset.case; }
+  const cs = e.target.closest("[data-case]"); if (cs) { location.hash = cs.dataset.case; return; }
+  const lbt = e.target.closest("[data-lb]"); if (lbt) { openLb(Number(lbt.dataset.lb)); return; }
+  if (e.target.id === "copyEmail") {
+    if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(() => showToast(T[lang].copied));
+    else showToast(EMAIL);
+  }
 });
-document.getElementById("homeLink").addEventListener("click", () => { if (!location.hash || location.hash === "#") window.scrollTo(0,0); });
-const setLang = l => { lang = l; try{ localStorage.setItem("simo-lang", l) }catch(e){} route(); };
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-lb]")) {
+    e.preventDefault();
+    openLb(Number(e.target.dataset.lb));
+  }
+});
+window.addEventListener("scroll", () => {
+  if (!byId(location.hash.slice(1))) { readBar.style.width = "0"; return; }
+  const h = document.documentElement;
+  const pct = Math.min(100, Math.max(0, (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100));
+  readBar.style.width = pct.toFixed(1) + "%";
+}, {passive:true});
+
+document.getElementById("homeLink").addEventListener("click", () => {
+  if (!location.hash || location.hash === "#") window.scrollTo({top:0, behavior:"smooth"});
+});
+const setLang = l => { lang = l; try{ localStorage.setItem("simo-lang", l); }catch(e){} route(); };
 document.getElementById("fr").addEventListener("click", () => setLang("fr"));
 document.getElementById("en").addEventListener("click", () => setLang("en"));
 addEventListener("hashchange", route);
