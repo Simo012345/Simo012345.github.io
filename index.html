@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio de Simo Alami, étudiant en informatique à l'Université Laval : jeux vidéo 3D/2D, shaders HLSL/URP, programmation graphique, Unity 6, Unreal Engine 5 et C++/C#.">
 <meta property="og:title" content="Simo Alami — Game & Graphics Programmer">
 <meta property="og:description" content="Toubkal (Unity 6 URP / Blender), ENSO (Unity / Blender, sumi-e), Last Bus Out (UE5 C++) et projets logiciels.">
-<meta property="og:image" content="assets/toubkal/tk-medina.jpg">
+<meta property="og:image" content="assets/toubkal/tk-key-art.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -346,9 +346,9 @@ const T = {
 
 /* ---------- illustrations ---------- */
 const ART = {
- toubkal:()=>`<img src="assets/toubkal/tk-medina.jpg" alt="Toubkal: the chef hero in a Moroccan medina square with palm trees, stairs and enemies, in Unity 6 URP">`,
+ toubkal:()=>`<img src="assets/toubkal/tk-key-art.jpg" alt="Toubkal key art: the chef hero fighting a horde in front of the medina, the High Atlas and a giant cobra in the Sahara">`,
  bus:()=>`<img class="photo-top" src="assets/lbo-cover.jpg" alt="Last Bus Out: a tall pale creature walking down a rainy night road, seen from the bus">`,
- enso:()=>`<img src="assets/enso/enso-sanctuaire.jpg" alt="ENSO in game: the ink fox under a red sun, sumi-e mountains and a gnarled maple behind ink-rock ground">`,
+ enso:()=>`<img src="assets/enso/enso-key-art.jpg" alt="ENSO key art: the ink fox with a katana on a cliff, facing yōkai in the mist, a red sun and a castle, in sumi-e ink">`,
  emg:()=>{let a="",b="";for(let i=0;i<=120;i++){const x=40+i*4.7,n=Math.sin(i*1.7)*16+Math.sin(i*.37)*10+((i*37)%11-5)*2.2,g=(i>40&&i<75)?1:.25;a+=`${i?"L":"M"}${x.toFixed(1)} ${(110+n*g).toFixed(1)}`;b+=`${i?"L":"M"}${x.toFixed(1)} ${(220-Math.abs(Math.sin(i*.9))*(i>40&&i<75?38:6)).toFixed(1)}`}
   return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0b0c14"/><g stroke="#1f2233">${[70,150,190,260].map(y=>`<path d="M40 ${y}H604"/>`).join("")}</g>
   <path d="${a}" fill="none" stroke="#6f7896" stroke-width="2"/><path d="${b}" fill="none" stroke="#3ee6ff" stroke-width="2.6"/>
