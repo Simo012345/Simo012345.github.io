@@ -6,7 +6,7 @@
 <title>Simo Alami — Portfolio</title>
 <meta name="description" content="Portfolio de Simo Alami, étudiant en informatique à l'Université Laval : jeux vidéo 3D/2D, shaders HLSL/URP, programmation graphique, Unity 6, Unreal Engine 5 et C++/C#.">
 <meta property="og:title" content="Simo Alami — Game & Graphics Programmer">
-<meta property="og:description" content="VOIDBREAKER (Unity 6 URP / HLSL / Blender), ENSO, Last Bus Out (UE5 C++) et projets logiciels.">
+<meta property="og:description" content="VOIDBREAKER (Unity 6 URP / HLSL / Blender), ENSO (Unity / Blender, sumi-e), Last Bus Out (UE5 C++) et projets logiciels.">
 <meta property="og:image" content="assets/voidbreaker/vb-hero.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -229,6 +229,8 @@ footer a:hover{color:var(--cy)}
 .gal figcaption{color:#efece6;font-size:14px;text-align:center;line-height:1.35}
 .gal figcaption small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .spr{--d:150px;width:var(--d);height:var(--d);background-repeat:no-repeat;background-size:calc(var(--d)*8) var(--d);image-rendering:pixelated;animation:play var(--t,1.1s) steps(8) infinite}
+.gal:has(.shot){grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.gal img.shot{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .still{width:150px;height:150px;object-fit:contain;image-rendering:pixelated}
 
 .shot-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
@@ -299,7 +301,7 @@ const T = {
  fr:{
   navP:"Projets",navS:"Compétences",navX:"Parcours",
   role:"Étudiant au bac en informatique · Programmation de jeux & graphique",
-  lead:"Étudiant au baccalauréat en informatique à l'Université Laval, je construis des jeux 3D/2D, des shaders HLSL/URP, des pipelines Blender et des systèmes temps réel en C++, C# et Python. Objectif : programmeur graphique.",
+  lead:"Étudiant au baccalauréat en informatique à l'Université Laval, je construis des jeux 3D/2D, des shaders HLSL/URP, des pipelines Blender et des systèmes temps réel en C++, C# et Python. Si je fais des jeux dans plusieurs moteurs (Unity, Unreal Engine), c'est d'abord pour comprendre comment ils fonctionnent de l'intérieur et apprendre à les programmer : mon objectif est de devenir programmeur graphique.",
   see:"Voir les projets",cv:"CV (PDF)",cvf:"assets/CV_Simo_Alami_FR.pdf",mail:"Courriel",copy:"Copier",copied:"Courriel copié !",
   featT:"Projets phares",featS:"Mes projets principaux en jeux vidéo, shaders temps réel et IA appliquée, avec études de cas complètes.",
   spotlight:"Projet phare · 3D Roguelike",
@@ -307,7 +309,7 @@ const T = {
   skillsT:"Compétences",xpT:"Parcours",
   inprog:"En cours",playable:"Jouable · En cours",done:"Terminé",
   read:"Lire l'étude de cas →",back:"← Tous les projets",code:"Code sur GitHub",
-  galT:"Art du jeu",galS:"Sprites et animations du jeu : boss, ennemis et tenues du héros selon le monde.",
+  galT:"Captures en jeu",galS:"Captures du jeu dans Unity : décors peints à l'encre, renard d'encre rendu dans Blender et yōkai en 3D.",
   vbGalT:"Captures en jeu (Unity 6 URP)",vbGalS:"Captures temps réel du jeu, des shaders HLSL, des mondes aliens et des assets modélisés/riggés dans Blender 5.3. Clique sur une image pour agrandir.",
   role2:"Rôle",stack:"Technologies",when:"Période",ctx:"Contexte",next:"Projet suivant →",close:"Esc · Fermer",
   marq:[["Unity 6 URP","c"],["HLSL Shaders","p"],["C++",""],["Unreal Engine 5","c"],["C#",""],["Blender 5.3","p"],["Python",""],["Multijoueur","c"],["3D Rigging & LODs","p"]],
@@ -321,7 +323,7 @@ const T = {
  en:{
   navP:"Projects",navS:"Skills",navX:"Background",
   role:"Computer science student · Game & graphics programming",
-  lead:"Computer science student at Université Laval building 3D/2D games, custom HLSL/URP shaders, Blender pipelines and real-time systems in C++, C# and Python. Goal: graphics programmer.",
+  lead:"Computer science student at Université Laval building 3D/2D games, custom HLSL/URP shaders, Blender pipelines and real-time systems in C++, C# and Python. I make games in different engines (Unity, Unreal Engine) mainly to understand how they work under the hood and learn to program them: my goal is to become a graphics programmer.",
   see:"See projects",cv:"Resume (PDF)",cvf:"assets/CV_Simo_Alami_EN.pdf",mail:"Email",copy:"Copy",copied:"Email copied!",
   featT:"Featured projects",featS:"My main game, real-time shader and applied AI projects, each with a full case study.",
   spotlight:"Flagship Project · 3D Roguelike",
@@ -329,7 +331,7 @@ const T = {
   skillsT:"Skills",xpT:"Background",
   inprog:"In progress",playable:"Playable · Active",done:"Completed",
   read:"Read the case study →",back:"← All projects",code:"Code on GitHub",
-  galT:"Game art",galS:"Sprites and animations from the game: bosses, enemies and the hero's outfit for each world.",
+  galT:"In-game captures",galS:"Captures from the game in Unity: ink-painted scenery, the Blender-rendered ink fox and 3D yōkai.",
   vbGalT:"In-Game Captures (Unity 6 URP)",vbGalS:"Real-time captures of custom HLSL shaders, alien worlds, and Blender 5.3 sculpted/rigged assets. Click any shot to zoom.",
   role2:"Role",stack:"Stack",when:"When",ctx:"Context",next:"Next project →",close:"Esc · Close",
   marq:[["Unity 6 URP","c"],["HLSL Shaders","p"],["C++",""],["Unreal Engine 5","c"],["C#",""],["Blender 5.3","p"],["Python",""],["Multiplayer","c"],["3D Rigging & LODs","p"]],
@@ -346,7 +348,7 @@ const T = {
 const ART = {
  voidbreaker:()=>`<img src="assets/voidbreaker/vb-hero.jpg" alt="VOIDBREAKER: four armed sci-fi Survivors standing on a glowing octagonal alien Sanctuary Dais in Unity 6 URP">`,
  bus:()=>`<img class="photo-top" src="assets/lbo-cover.jpg" alt="Last Bus Out: a tall pale creature walking down a rainy night road, seen from the bus">`,
- enso:()=>`<img class="pixel" src="assets/enso-menu3.png" alt="ENSO main menu art: the ronin on a cliff between feudal Japan, fantasy and futuristic worlds">`,
+ enso:()=>`<img src="assets/enso/enso-sanctuaire.jpg" alt="ENSO in game: the ink fox under a red sun, sumi-e mountains and a gnarled maple behind ink-rock ground">`,
  emg:()=>{let a="",b="";for(let i=0;i<=120;i++){const x=40+i*4.7,n=Math.sin(i*1.7)*16+Math.sin(i*.37)*10+((i*37)%11-5)*2.2,g=(i>40&&i<75)?1:.25;a+=`${i?"L":"M"}${x.toFixed(1)} ${(110+n*g).toFixed(1)}`;b+=`${i?"L":"M"}${x.toFixed(1)} ${(220-Math.abs(Math.sin(i*.9))*(i>40&&i<75?38:6)).toFixed(1)}`}
   return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0b0c14"/><g stroke="#1f2233">${[70,150,190,260].map(y=>`<path d="M40 ${y}H604"/>`).join("")}</g>
   <path d="${a}" fill="none" stroke="#6f7896" stroke-width="2"/><path d="${b}" fill="none" stroke="#3ee6ff" stroke-width="2.6"/>
@@ -392,18 +394,20 @@ const CASES = [
  },
  {id:"enso",art:"enso",t:"ENSO",wip:1,when:{fr:"2026 – aujourd'hui",en:"2026 – present"},
   ctx:{fr:"Projet personnel, objectif sortie sur Steam",en:"Personal project, aiming for a Steam release"},
-  role:{fr:"Créateur du projet : concept, game design, direction artistique",en:"Project creator: concept, game design, art direction"},
-  stack:"Unity 6 · C# · 2D",
-  tags:["Unity 6","C#","2D Pixel Art","Metroidvania"],
-  pitch:{fr:"Jeu d'action-plateforme 2D : un ronin d'encre traverse des mondes à thème et affronte des boss rapides et exigeants.",en:"2D action platformer: an ink ronin crosses themed worlds and faces fast, demanding bosses."},
-  s:{fr:[["Le concept","<p>ENSO mélange l'exploration d'un Metroidvania et des combats de boss exigeants, entre Hollow Knight, Dead Cells et Sekiro. Les attaques sont lisibles mais rapides : le joueur doit esquiver ou parer au bon moment.</p><p>Chaque monde a son thème, ses ennemis et ses pouvoirs : Japon féodal de nuit, fantaisie, futuriste.</p>"],
-   ["Combat et ennemis","<ul><li>Parade au katana et dash qui traverse les ennemis.</li><li>Ennemis à comportement distinct : un porteur de bouclier invulnérable de face, à contourner par un dash ; un ennemi lourd plus lent et plus résistant ; un clan de ninjas d'encre et des yōkai.</li><li>Boss du premier monde, le Calligraphe : des gouttes d'encre tombent pendant qu'il attaque, il faut gérer les deux à la fois.</li></ul>"],
-   ["Structure du monde","<ul><li>Salles à plusieurs étages avec un parcours ou une énigme pour atteindre la sortie.</li><li>Fondu au noir entre les salles et écran titre à l'entrée de chaque zone.</li><li>Boss final qui fusionne les trois mondes : à chaque rotation, la salle et ses attaques changent de thème.</li></ul>"],
-   ["Prochaines étapes","<ul><li>Terminer les deux autres mondes et le boss final.</li><li>Finaliser les sprites et animations des ennemis.</li><li>Musique piano et cordes, avec un thème de boss plus intense.</li></ul>"]],
-  en:[["The concept","<p>ENSO blends Metroidvania exploration with demanding boss fights, somewhere between Hollow Knight, Dead Cells and Sekiro. Attacks are readable but fast: the player has to dodge or parry at the right moment.</p><p>Each world has its own theme, enemies and powers: feudal Japan at night, fantasy, futuristic.</p>"],
-   ["Combat and enemies","<ul><li>Katana parry and a dash that passes through enemies.</li><li>Enemies with distinct behaviours: a shieldbearer immune from the front that you dash behind; a slower, tougher heavy enemy; an ink ninja clan and yōkai.</li><li>First-world boss, the Calligrapher: ink drops fall while he attacks, so you handle both at once.</li></ul>"],
-   ["World structure","<ul><li>Multi-floor rooms with a traversal route or puzzle to reach the exit.</li><li>Fade-to-black between rooms and a title card when entering each zone.</li><li>A final boss that fuses all three worlds: each rotation switches the room and its attacks to another theme.</li></ul>"],
-   ["Next steps","<ul><li>Finish the other two worlds and the final boss.</li><li>Finalise enemy sprites and animations.</li><li>Piano and strings soundtrack, with a heavier boss theme.</li></ul>"]]}},
+  role:{fr:"Créateur du projet : game design, programmation, pipeline Blender vers Unity",en:"Project creator: game design, programming, Blender-to-Unity pipeline"},
+  stack:"Unity 6 URP · C# · Blender · Python",
+  tags:["Unity 6 URP","C#","Blender","Sumi-e"],
+  pitch:{fr:"Jeu d'action-plateforme 2D à l'encre de Chine : un renard kitsune traverse un Japon peint au sumi-e et affronte des yōkai et des boss rapides et exigeants.",en:"2D action platformer in sumi-e ink: a kitsune fox crosses a painted feudal Japan and faces yōkai and fast, demanding bosses."},
+  s:{fr:[["Le concept","<p>ENSO mélange l'exploration d'un Metroidvania et des combats de boss exigeants, entre Hollow Knight, Dead Cells et Sekiro. Les attaques sont lisibles mais rapides : le joueur doit esquiver ou parer au bon moment.</p><p>Le jeu a commencé en pixel art avec un ronin. Il est maintenant entièrement repensé à l'encre : le héros est un renard kitsune et chaque décor ressemble à une peinture sumi-e.</p>"],
+   ["Personnages 3D rendus à l'encre","<ul><li>Le renard, les ninjas du clan sans visage, le komainu et le boss Calligraphe sont modélisés, riggés et animés dans Blender, puis rendus image par image en planches de sprites au trait d'encre.</li><li>Certains yōkai sont générés entièrement par script Python dans Blender : le squelette géant Gashadokuro, le parapluie Kasa-obake et la lanterne Chōchin-obake.</li><li>Un importeur Unity écrit en C# découpe les planches et remplace les anciens sprites dans toutes les scènes.</li></ul>"],
+   ["Décors et niveaux","<ul><li>Trois zones (sanctuaire, forêt pourpre, château) avec un fond peint, une couche intermédiaire et un premier plan, en parallaxe.</li><li>Un outil Python rend les peintures répétables sans raccord visible, rend les fonds blancs transparents et construit les tuiles du sol (roche d'encre, bord d'herbe), choisies selon les côtés exposés de chaque case.</li><li>Les salles sont écrites en texte puis construites automatiquement dans Unity ; un script vérifie que chacune se traverse avec le saut de base.</li></ul>"],
+   ["Combat","<ul><li>Parade au katana et dash qui traverse les ennemis, traits d'encre et feu de renard sur chaque coup.</li><li>Ennemis à comportement distinct, chacun avec une pause lisible avant d'attaquer.</li><li>Boss du premier monde, le Calligraphe : des gouttes d'encre tombent pendant qu'il attaque, il faut gérer les deux à la fois.</li></ul>"],
+   ["Prochaines étapes","<ul><li>Passer à l'encre les derniers éléments encore en pixel art (portes, leviers, coffres).</li><li>Terminer les deux autres mondes et le boss final.</li><li>Musique piano et cordes, avec un thème de boss plus intense.</li></ul>"]],
+  en:[["The concept","<p>ENSO blends Metroidvania exploration with demanding boss fights, somewhere between Hollow Knight, Dead Cells and Sekiro. Attacks are readable but fast: the player has to dodge or parry at the right moment.</p><p>The game started as pixel art with a ronin. It is now fully reworked in ink: the hero is a kitsune fox and every backdrop looks like a sumi-e painting.</p>"],
+   ["3D characters rendered as ink","<ul><li>The fox, the faceless ninja clan, the komainu and the Calligrapher boss are modelled, rigged and animated in Blender, then rendered frame by frame into ink-line sprite sheets.</li><li>Some yōkai are generated entirely by Python scripts in Blender: the giant Gashadokuro skeleton, the Kasa-obake umbrella and the Chōchin-obake lantern.</li><li>A Unity importer written in C# slices the sheets and swaps the old sprites in every scene.</li></ul>"],
+   ["Scenery and levels","<ul><li>Three zones (sanctuary, crimson forest, castle), each with a painted backdrop, a middle layer and a foreground, in parallax.</li><li>A Python tool makes the paintings tile without a visible seam, turns white backgrounds transparent and builds the ground tiles (ink rock, grassy edge), picked from each cell's exposed sides.</li><li>Rooms are written as text and built automatically in Unity; a script checks that each one can be crossed with the basic jump.</li></ul>"],
+   ["Combat","<ul><li>Katana parry and a dash that passes through enemies, with ink strokes and foxfire on every hit.</li><li>Enemies with distinct behaviours, each with a readable wind-up before attacking.</li><li>First-world boss, the Calligrapher: ink drops fall while he attacks, so you handle both at once.</li></ul>"],
+   ["Next steps","<ul><li>Move the last pixel-art pieces (gates, levers, chests) to ink.</li><li>Finish the other two worlds and the final boss.</li><li>Piano and strings soundtrack, with a heavier boss theme.</li></ul>"]]}},
  {id:"last-bus-out",art:"bus",t:"Last Bus Out",wip:1,when:{fr:"2026 – aujourd'hui",en:"2026 – present"},
   ctx:{fr:"Projet personnel, game design document rédigé",en:"Personal project, game design document written"},
   role:{fr:"Créateur du projet : concept, game design, direction technique",en:"Project creator: concept, game design, technical direction"},
@@ -455,15 +459,10 @@ const CASES = [
 ];
 
 const GAL = [
- {f:"callig-sheet",c:{fr:"Le Calligraphe",en:"The Calligrapher"},n:{fr:"Boss du monde 1 · repos",en:"World 1 boss · idle"}},
- {f:"callig-atk",c:{fr:"Le Calligraphe",en:"The Calligrapher"},n:{fr:"Attaque au pinceau, avec une pause lisible",en:"Brush attack with a readable wind-up"},t:"1.3s"},
- {f:"gasha-sheet",c:"Gashadokuro",n:{fr:"Yōkai lourd · monde 1",en:"Heavy yōkai · world 1"}},
- {f:"dronin-sheet",c:{fr:"Ronin-dragon",en:"Dragon ronin"},n:{fr:"Tenue du héros · fantaisie",en:"Hero outfit · fantasy"}},
- {f:"dragon-sheet",c:{fr:"Le dragon",en:"The dragon"},n:{fr:"Boss · fantaisie",en:"Boss · fantasy"}},
- {img:"mushroom",c:{fr:"Mage champignon",en:"Mushroom mage"},n:{fr:"Ennemi · fantaisie",en:"Enemy · fantasy"}},
- {img:"crab",c:{fr:"Crabe-château",en:"Castle crab"},n:{fr:"Ennemi · fantaisie",en:"Enemy · fantasy"}},
- {f:"cronin-sheet",c:"Cyber-ronin",n:{fr:"Tenue du héros · futuriste",en:"Hero outfit · futuristic"}},
- {f:"monitor-sheet",c:{fr:"L'Œil-écran",en:"The Monitor Eye"},n:{fr:"Boss · futuriste",en:"Boss · futuristic"}}
+ {shot:"enso-sanctuaire",c:{fr:"Le sanctuaire",en:"The sanctuary"},n:{fr:"Zone 1 · soleil rouge et roche d'encre",en:"Zone 1 · red sun and ink rock"}},
+ {shot:"enso-bambous",c:{fr:"La forêt pourpre",en:"The crimson forest"},n:{fr:"Zone 2 · bambouseraie sur deux étages",en:"Zone 2 · two-floor bamboo grove"}},
+ {shot:"enso-chateau",c:{fr:"Le château",en:"The castle"},n:{fr:"Zone 3 · ninjas du clan sans visage",en:"Zone 3 · faceless clan ninjas"}},
+ {shot:"enso-gashadokuro",c:"Gashadokuro",n:{fr:"Squelette géant généré par script dans Blender",en:"Giant skeleton generated by script in Blender"}}
 ];
 
 const FEAT = ["voidbreaker","enso","last-bus-out","f1-jedi","tower-defense"];
@@ -588,7 +587,7 @@ const casePage = c => {
 
  ${c.id==="enso"?`<section class="band sec"><div class="wrap">
   <h2>${t.galT}</h2><p class="sub" style="margin-bottom:22px">${t.galS}</p>
-  <div class="gal">${GAL.map(g=>`<figure>${g.img?`<img class="still" src="assets/${g.img}.png" alt="${L(g.c)}">`:`<div class="spr" role="img" aria-label="${L(g.c)}" style="background-image:url(assets/${g.f}.png);${g.t?`--t:${g.t}`:""}"></div>`}<figcaption>${L(g.c)}<small>${L(g.n)}</small></figcaption></figure>`).join("")}</div>
+  <div class="gal">${GAL.map(g=>`<figure>${g.shot?`<img class="shot" src="assets/enso/${g.shot}.jpg" alt="${L(g.c)}" loading="lazy">`:g.img?`<img class="still" src="assets/${g.img}.png" alt="${L(g.c)}">`:`<div class="spr" role="img" aria-label="${L(g.c)}" style="background-image:url(assets/${g.f}.png);${g.t?`--t:${g.t}`:""}"></div>`}<figcaption>${L(g.c)}<small>${L(g.n)}</small></figcaption></figure>`).join("")}</div>
  </div></section>`:""}
 
  <section class="band sec"><div class="wrap nextc">
