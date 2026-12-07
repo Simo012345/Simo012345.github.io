@@ -274,7 +274,7 @@ const T = {
   skillsT:"Compétences",xpT:"Parcours",
   inprog:"En cours",playable:"Jouable · En cours",done:"Terminé",
   read:"Lire l'étude de cas →",back:"← Tous les projets",code:"Code sur GitHub",
-  galT:"Captures en jeu",galS:"Captures du jeu dans Unity : décors peints à l'encre, renard d'encre rendu dans Blender et yōkai en 3D.",
+  galT:"Captures en jeu",galS:"Captures du jeu dans Unity : trois décors peints à l'encre.",
   vbGalT:"Captures en jeu (Unity 6 URP)",vbGalS:"Captures du jeu : les trois niveaux, le portail-miroir, les améliorations et le boss du Sahara.",
   role2:"Rôle",stack:"Technologies",when:"Période",ctx:"Contexte",next:"Projet suivant →",close:"Esc · Fermer",
   marq:[["Unity 6 URP","c"],["HLSL Shaders","p"],["C++",""],["Unreal Engine 5","c"],["C#",""],["Blender 5.3","p"],["Python",""],["Multijoueur","c"],["3D Rigging & LODs","p"]],
@@ -297,7 +297,7 @@ const T = {
   skillsT:"Skills",xpT:"Background",
   inprog:"In progress",playable:"Playable · Active",done:"Completed",
   read:"Read the case study →",back:"← All projects",code:"Code on GitHub",
-  galT:"In-game captures",galS:"Captures from the game in Unity: ink-painted scenery, the Blender-rendered ink fox and 3D yōkai.",
+  galT:"In-game captures",galS:"Captures from the game in Unity: three ink-painted levels.",
   vbGalT:"In-game captures (Unity 6 URP)",vbGalS:"Captures from the game: the three levels, the mirror portal, upgrades and the Sahara boss.",
   role2:"Role",stack:"Stack",when:"When",ctx:"Context",next:"Next project →",close:"Esc · Close",
   marq:[["Unity 6 URP","c"],["HLSL Shaders","p"],["C++",""],["Unreal Engine 5","c"],["C#",""],["Blender 5.3","p"],["Python",""],["Multiplayer","c"],["3D Rigging & LODs","p"]],
@@ -314,7 +314,7 @@ const T = {
 const ART = {
  toubkal:()=>`<img src="assets/toubkal/tk-cover.jpg" alt="Toubkal: a colorful illustrated Moroccan medina with a minaret, palm trees and kasbah walls in front of desert dunes">`,
  bus:()=>`<img class="photo-top" src="assets/lbo-cover.jpg" alt="Last Bus Out: a tall pale creature walking down a rainy night road, seen from the bus">`,
- enso:()=>`<img src="assets/enso/enso-key-art.jpg" style="object-position:38% 70%" alt="ENSO key art: the ink fox with a katana on a cliff, facing yōkai in the mist, a red sun and a castle, in sumi-e ink">`,
+ enso:()=>`<img src="assets/enso/enso-sanctuaire.jpg" alt="ENSO: the kitsune in a straw hat beside a red torii gate under a red sun, in a sumi-e painted level">`,
  emg:()=>{let a="",b="";for(let i=0;i<=120;i++){const x=40+i*4.7,n=Math.sin(i*1.7)*16+Math.sin(i*.37)*10+((i*37)%11-5)*2.2,g=(i>40&&i<75)?1:.25;a+=`${i?"L":"M"}${x.toFixed(1)} ${(110+n*g).toFixed(1)}`;b+=`${i?"L":"M"}${x.toFixed(1)} ${(220-Math.abs(Math.sin(i*.9))*(i>40&&i<75?38:6)).toFixed(1)}`}
   return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0b0c14"/><g stroke="#1f2233">${[70,150,190,260].map(y=>`<path d="M40 ${y}H604"/>`).join("")}</g>
   <path d="${a}" fill="none" stroke="#6f7896" stroke-width="2"/><path d="${b}" fill="none" stroke="#3ee6ff" stroke-width="2.6"/>
@@ -468,10 +468,9 @@ const CASES = [
 ];
 
 const GAL = {enso:[
- {shot:"enso/enso-sanctuaire",c:{fr:"Le sanctuaire",en:"The sanctuary"},n:{fr:"Zone 1 · soleil rouge et roche d'encre",en:"Zone 1 · red sun and ink rock"}},
+ {shot:"enso/enso-sanctuaire",c:{fr:"Le sanctuaire",en:"The sanctuary"},n:{fr:"Zone 1 · torii et soleil rouge",en:"Zone 1 · torii and red sun"}},
  {shot:"enso/enso-bambous",c:{fr:"La forêt pourpre",en:"The crimson forest"},n:{fr:"Zone 2 · bambouseraie sur deux étages",en:"Zone 2 · two-floor bamboo grove"}},
- {shot:"enso/enso-chateau",c:{fr:"Le château",en:"The castle"},n:{fr:"Zone 3 · ninjas du clan sans visage",en:"Zone 3 · faceless clan ninjas"}},
- {shot:"enso/enso-gashadokuro",c:"Gashadokuro",n:{fr:"Squelette géant construit par script Python dans Blender",en:"Giant skeleton built by a Python script in Blender"}}
+ {shot:"enso/enso-remparts",c:{fr:"Les remparts",en:"The ramparts"},n:{fr:"Combat contre un ninja au pied des murs de pierre",en:"Fighting a ninja below the stone walls"}}
 ],
  toubkal:[
  {shot:"toubkal/tk-sahara",c:{fr:"Le Sahara",en:"The Sahara"},n:{fr:"Horde au milieu des dunes",en:"A horde among the dunes"}},
