@@ -314,7 +314,7 @@ const T = {
 const ART = {
  toubkal:()=>`<img src="assets/toubkal/tk-cover.jpg" alt="Toubkal: a colorful illustrated Moroccan medina with a minaret, palm trees and kasbah walls in front of desert dunes">`,
  bus:()=>`<img class="photo-top" src="assets/lbo-cover.jpg" alt="Last Bus Out: a tall pale creature walking down a rainy night road, seen from the bus">`,
- enso:()=>`<img src="assets/enso/enso-sanctuaire.jpg" alt="ENSO: the kitsune in a straw hat beside a red torii gate under a red sun, in a sumi-e painted level">`,
+ enso:()=>`<img src="assets/enso/enso-key-art.jpg" style="object-position:38% 70%" alt="ENSO key art: the ink fox with a katana on a cliff, facing yōkai in the mist, a red sun and a castle, in sumi-e ink">`,
  emg:()=>{let a="",b="";for(let i=0;i<=120;i++){const x=40+i*4.7,n=Math.sin(i*1.7)*16+Math.sin(i*.37)*10+((i*37)%11-5)*2.2,g=(i>40&&i<75)?1:.25;a+=`${i?"L":"M"}${x.toFixed(1)} ${(110+n*g).toFixed(1)}`;b+=`${i?"L":"M"}${x.toFixed(1)} ${(220-Math.abs(Math.sin(i*.9))*(i>40&&i<75?38:6)).toFixed(1)}`}
   return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0b0c14"/><g stroke="#1f2233">${[70,150,190,260].map(y=>`<path d="M40 ${y}H604"/>`).join("")}</g>
   <path d="${a}" fill="none" stroke="#6f7896" stroke-width="2"/><path d="${b}" fill="none" stroke="#3ee6ff" stroke-width="2.6"/>
