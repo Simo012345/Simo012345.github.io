@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simo Alami — Portfolio</title>
+<meta name="description" content="Portfolio de Simo Alami, étudiant en informatique à l'Université Laval : jeux vidéo 3D/2D, shaders HLSL/URP, programmation graphique, Unity 6, Unreal Engine 5 et C++/C#.">
+<meta property="og:title" content="Simo Alami — Game & Graphics Programmer">
+<meta property="og:description" content="Toubkal (Unity 6 URP / Blender), ENSO (Unity / Blender, sumi-e), Last Bus Out (UE5 C++) et projets logiciels.">
+<meta property="og:image" content="https://simo012345.github.io/assets/toubkal/tk-key-art.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="readBar" aria-hidden="true"></div>
+<header class="top">
+  <a href="#" id="homeLink"><img class="logo" src="assets/avatar.jpg" alt="">Simo Alami</a>
+  <nav>
+    <button class="nl" data-go="projets" data-i="navP">Projets</button>
+    <button class="nl" data-go="competences" data-i="navS">Compétences</button>
+    <button class="nl" data-go="parcours" data-i="navX">Parcours</button>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button id="fr" aria-pressed="true">FR</button><button id="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+<main id="app"></main>
+<footer class="band sec"><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+  <span>Simo Alami · Lévis, QC · <a href="mailto:simo-can@outlook.com">simo-can@outlook.com</a></span>
+  <span>Français · English · العربية</span>
+</div></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
