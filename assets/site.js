@@ -231,7 +231,7 @@ const OTHER = [
 const XP = [
  {t:{fr:"Baccalauréat en informatique",en:"B.Sc. Computer Science"},o:"Université Laval",w:"2026–2028"},
  {t:{fr:"Développeur backend (stage)",en:"Backend Developer (Internship)"},o:"Hyundai Maroc",w:"2024–2025"},
- {t:{fr:"Testeur QA",en:"QA Tester"},o:"Eidos Montréal",w:"2024"},
+ {t:{fr:"Participation à un playtest d’une journée",en:"One-day playtest participant"},o:"Eidos-Montréal",w:"2024"},
  {t:{fr:"Coordonnateur logistique",en:"Logistics Coordinator"},o:"VTL Express",w:"2025 –"},
  {t:{fr:"Baccalauréat en informatique",en:"B.Sc. Computer Science"},o:"UQAR",w:"2024–2025"},
  {t:{fr:"DEP Soutien informatique",en:"Vocational Diploma, IT Support"},o:"Institut Teccart",w:"2019–2021"}
