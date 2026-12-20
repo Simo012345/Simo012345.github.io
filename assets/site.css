@@ -216,3 +216,5 @@ footer a:hover{color:var(--gold-h)}
   .fc.spotlight .txt{padding:22px}
   .skills,.web{grid-template-columns:minmax(0,1fr)}
 }
+
+.demo{display:block;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:18px;background:#0b0c14;border:1px solid rgba(255,255,255,.08)}

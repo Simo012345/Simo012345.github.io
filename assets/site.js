@@ -15,7 +15,7 @@ const T = {
   inprog:"En cours",playable:"Jouable · En cours",done:"Terminé",
   read:"Lire l'étude de cas →",back:"← Tous les projets",code:"Code sur GitHub",
   galT:"Captures en jeu",galS:"Captures du jeu dans Unity : trois décors peints à l'encre.",
-  vbGalT:"Captures en jeu (Unity 6 URP)",vbGalS:"Captures du jeu : les trois niveaux, le portail-miroir, les améliorations et le boss du Sahara.",
+  vbGalT:"Captures en jeu (Unity 6 URP)",vidT:"Démo du moteur de rendu",vidS:"Capture du moteur de rendu DirectX 11 tel qu'il est aujourd'hui : cube éclairé, fil de fer, tore et triangle en dégradé.",vbGalS:"Captures du jeu : les trois niveaux, le portail-miroir, les améliorations et le boss du Sahara.",
   role2:"Rôle",stack:"Technologies",when:"Période",ctx:"Contexte",next:"Projet suivant →",close:"Esc · Fermer",
   marq:[["Unity 6 URP","c"],["HLSL Shaders","p"],["C++",""],["Unreal Engine 5","c"],["C#",""],["Blender 5.3","p"],["Python",""],["Multijoueur","c"],["3D Rigging & LODs","p"]],
   sk:[
@@ -38,7 +38,7 @@ const T = {
   inprog:"In progress",playable:"Playable · Active",done:"Completed",
   read:"Read the case study →",back:"← All projects",code:"Code on GitHub",
   galT:"In-game captures",galS:"Captures from the game in Unity: three ink-painted levels.",
-  vbGalT:"In-game captures (Unity 6 URP)",vbGalS:"Captures from the game: the three levels, the mirror portal, upgrades and the Sahara boss.",
+  vbGalT:"In-game captures (Unity 6 URP)",vidT:"Renderer demo",vidS:"Capture of the DirectX 11 renderer as it stands today: lit cube, wireframe, torus and gradient triangle.",vbGalS:"Captures from the game: the three levels, the mirror portal, upgrades and the Sahara boss.",
   role2:"Role",stack:"Stack",when:"When",ctx:"Context",next:"Next project →",close:"Esc · Close",
   marq:[["Unity 6 URP","c"],["HLSL Shaders","p"],["C++",""],["Unreal Engine 5","c"],["C#",""],["Blender 5.3","p"],["Python",""],["Multiplayer","c"],["3D Rigging & LODs","p"]],
   sk:[
@@ -74,6 +74,7 @@ const ART = {
   <ellipse cx="196" cy="262" rx="70" ry="10" fill="#000" opacity=".22"/><ellipse cx="320" cy="266" rx="92" ry="12" fill="#000" opacity=".25"/><ellipse cx="448" cy="262" rx="70" ry="10" fill="#000" opacity=".22"/>
   <circle cx="196" cy="198" r="64" fill="url(#rtA)"/><circle cx="320" cy="178" r="88" fill="url(#rtB)"/><circle cx="448" cy="198" r="64" fill="url(#rtC)"/>
   <g font-family="IBM Plex Mono,monospace" font-size="14" fill="#0b0c14" opacity=".7"><text x="24" y="34">ray = origin + t · direction</text></g></svg>`,
+ dx11:()=>`<img src="assets/dx11/dx11-cover.jpg" alt="DirectX 11 renderer: a lit torus with smooth shading on a dark background, rendered by my own C++ engine">`,
  eng:()=>{const B=[["Renderer DX11",230,40,"#c9b8a0"],["Game loop",40,150,"#e9ecf5"],["Input",230,150,"#e9ecf5"],["Scene / ECS",420,150,"#e9ecf5"],["Mini-game",230,262,"#a78b71"]],W=180,H=58;
   const c=(i)=>[B[i][1]+W/2,B[i][2]+H/2];const E=[[1,0],[2,1],[1,3],[3,0],[0,4],[3,4]];
   return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#0b0c14"/><g stroke="#343a54" stroke-width="2">${E.map(([a,b])=>{const[x1,y1]=c(a),[x2,y2]=c(b);return `<path d="M${x1} ${y1}L${x2} ${y2}"/>`}).join("")}</g>
@@ -183,16 +184,19 @@ const CASES = [
   en:[["Why this project","<p>Before writing a GPU renderer, I want to understand rendering from the inside: how a ray is cast from a camera, how to tell whether it hits an object, and how light decides the color of each pixel.</p>"],
    ["What I'm building","<ul><li>Image output in PPM format, pixel by pixel.</li><li>A <code>vec3</code> class for points, directions and colors.</li><li>Rays, a camera and ray-sphere intersections.</li><li>Normals, antialiasing and materials: diffuse, metal and glass.</li></ul>"],
    ["What I'm learning","<ul><li>Applied linear algebra: dot product, cross product, normalization.</li><li>Modern C++: operator overloading, const references, polymorphism.</li></ul>"]]}},
- {id:"dx11-engine",art:"eng",t:{fr:"Mini-moteur de jeu DirectX 11",en:"DirectX 11 Mini Game Engine"},wip:1,when:{fr:"Hiver 2027",en:"Winter 2027"},
+ {id:"dx11-engine",art:"dx11",t:{fr:"Mini-moteur de jeu DirectX 11",en:"DirectX 11 Mini Game Engine"},wip:1,when:{fr:"Automne 2026 – aujourd'hui",en:"Fall 2026 – present"},
+  video:{src:"assets/dx11/dx11-demo.mp4",poster:"assets/dx11/dx11-cover.jpg"},
   ctx:{fr:"Projet personnel — mon projet phare en programmation graphique",en:"Personal project — my flagship graphics programming project"},
   role:{fr:"Projet solo : architecture, rendu et gameplay",en:"Solo project: architecture, rendering and gameplay"},
   stack:"C++ · Direct3D 11 · HLSL · Win32",
   tags:["C++","DirectX 11","HLSL","Game Engine"],
   pitch:{fr:"Mon propre moteur de jeu en C++, sans Unity ni Unreal : un moteur de rendu DirectX 11, une boucle de jeu, des entrées et un système de scène, avec un petit jeu qui tourne dessus.",en:"My own game engine in C++, without Unity or Unreal: a DirectX 11 renderer, a game loop, input and a scene system, with a small game running on it."},
   s:{fr:[["L'objectif","<p>Comprendre ce qu'un moteur comme Unity ou Unreal fait à ma place, en le construisant moi-même. Le moteur se termine par un petit jeu complet, pour prouver que toutes les parties fonctionnent ensemble.</p>"],
+   ["Où en est le moteur de rendu","<p>Le moteur de rendu DirectX 11 tourne déjà. La vidéo ci-dessous montre ce qu'il affiche à ce jour :</p><ul><li>un <b>cube éclairé</b>, avec une couleur différente selon l'orientation de chaque face ;</li><li>le même cube en <b>mode fil de fer</b> (wireframe), en changeant l'état de rastérisation ;</li><li>un <b>tore généré par code</b>, avec des normales lissées et un éclairage qui fait ressortir sa forme, puis son maillage en fil de fer ;</li><li>un <b>triangle</b> dont les couleurs sont interpolées entre les sommets par le GPU.</li></ul>"],
    ["Architecture prévue","<ul><li><b>Rendu DirectX 11</b> : device et swap chain, shaders HLSL, caméra, modèles texturés, éclairage Blinn-Phong, ombres par shadow mapping et post-traitement.</li><li><b>Boucle de jeu</b> : mise à jour et rendu séparés, avec un delta time pour une vitesse identique sur tous les PC.</li><li><b>Entrées</b> : clavier, souris et manette.</li><li><b>Système de scène</b> : entités et composants, collisions simples.</li></ul>"],
    ["Feuille de route","<ol><li>Fenêtre Win32 et premier triangle.</li><li>Cube 3D avec caméra, puis modèles texturés et éclairés.</li><li>Ombres et post-traitement.</li><li>Boucle de jeu, entrées et système de scène.</li><li>Un petit jeu jouable sur le moteur.</li></ol><p>Outils de débogage : RenderDoc pour analyser chaque image.</p>"]],
   en:[["The goal","<p>Understand what an engine like Unity or Unreal does for me by building one myself. The engine ends with a small complete game, to prove that every part works together.</p>"],
+   ["Where the renderer stands","<p>The DirectX 11 renderer already runs. The video below shows what it draws so far:</p><ul><li>a <b>lit cube</b>, each face shaded by its orientation;</li><li>the same cube in <b>wireframe mode</b>, by switching the rasterizer state;</li><li>a <b>procedurally generated torus</b> with smooth normals and lighting that brings out its shape, then its wireframe mesh;</li><li>a <b>triangle</b> whose colors the GPU interpolates between its vertices.</li></ul>"],
    ["Planned architecture","<ul><li><b>DirectX 11 renderer</b>: device and swap chain, HLSL shaders, camera, textured models, Blinn-Phong lighting, shadow mapping and post-processing.</li><li><b>Game loop</b>: separate update and render, with delta time so the game runs at the same speed on every PC.</li><li><b>Input</b>: keyboard, mouse and gamepad.</li><li><b>Scene system</b>: entities and components, simple collisions.</li></ul>"],
    ["Roadmap","<ol><li>Win32 window and first triangle.</li><li>3D cube with a camera, then textured, lit models.</li><li>Shadows and post-processing.</li><li>Game loop, input and scene system.</li><li>A small playable game on the engine.</li></ol><p>Debugging tools: RenderDoc to inspect every frame.</p>"]]}},
  {id:"avl",art:"avl",t:{fr:"Dictionnaire de synonymes — arbre AVL",en:"Synonym Dictionary — AVL Tree"},when:{fr:"Hiver 2026",en:"Winter 2026"},
@@ -361,6 +365,11 @@ const casePage = c => {
  <section class="band sec"><div class="wrap body">
   ${c.s[lang].map(([h,b])=>`<section><h3>${h}</h3>${b}</section>`).join("")}
  </div></section>
+
+ ${c.video?`<section class="band sec"><div class="wrap">
+  <h2>${t.vidT}</h2><p class="sub" style="margin-bottom:22px">${t.vidS}</p>
+  <video class="demo" src="${c.video.src}" poster="${c.video.poster}" autoplay muted loop playsinline controls preload="metadata"></video>
+ </div></section>`:""}
 
  ${GAL[c.id]?`<section class="band sec"><div class="wrap">
   <h2>${c.id==="toubkal"?t.vbGalT:t.galT}</h2><p class="sub" style="margin-bottom:22px">${c.id==="toubkal"?t.vbGalS:t.galS}</p>
