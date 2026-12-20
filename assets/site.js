@@ -61,7 +61,7 @@ const ART = {
   <rect x="228" y="54" width="166" height="214" fill="#3ee6ff" opacity=".08"/>
   <g font-family="IBM Plex Mono,monospace" font-size="14" fill="#9aa2b8"><text x="40" y="46">raw EMG</text><text x="40" y="180">20–450 Hz + notch 60 Hz</text></g>
   <g transform="translate(40 290)" font-family="IBM Plex Mono,monospace" font-size="14">${[["fist → throttle",1],["hand → brake",0],["wrist → steer",0]].map(([t,on],i)=>`<rect x="${i*196}" y="0" width="184" height="40" rx="8" fill="${on?"#ff3d81":"#181a28"}"/><text x="${i*196+14}" y="25" fill="${on?"#07070c":"#9aa2b8"}" font-weight="${on?"700":"500"}">${t}</text>`).join("")}</g></svg>`},
- td:()=>{const P=[[0,2],[1,2],[2,2],[2,1],[3,1],[4,1],[5,1],[5,2],[5,3],[6,3],[7,3],[8,3],[8,2],[9,2]],k=new Set(P.map(p=>p+""));let c="";
+ ubi:()=>{const wk=[...Array(10)].map((_,i)=>`<rect x="${60+i*52}" y="246" width="44" height="14" rx="7" fill="${i<1?"#3ee6ff":"#1f2233"}"/>`).join("");return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ubG" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#2a2238"/><stop offset="1" stop-color="#0b0c14"/></radialGradient></defs><rect width="640" height="360" fill="url(#ubG)"/><g fill="none" stroke="#c9b8a0" stroke-opacity=".5"><circle cx="320" cy="122" r="62"/><circle cx="320" cy="122" r="46" stroke="#3ee6ff" stroke-opacity=".7" stroke-dasharray="4 7"/></g><text x="320" y="138" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="42" font-weight="700" fill="#e9ecf5">2027</text><text x="320" y="216" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17" fill="#c9b8a0">Université Laval · Game Lab</text>${wk}<text x="60" y="292" font-family="IBM Plex Mono,monospace" font-size="13" fill="#6f7896">10 semaines · prototype jouable</text><text x="24" y="32" font-family="IBM Plex Mono,monospace" font-size="13" fill="#ff3d81">● Université Laval · 2027</text></svg>`}, td:()=>{const P=[[0,2],[1,2],[2,2],[2,1],[3,1],[4,1],[5,1],[5,2],[5,3],[6,3],[7,3],[8,3],[8,2],[9,2]],k=new Set(P.map(p=>p+""));let c="";
   for(let x=0;x<10;x++)for(let y=0;y<5;y++)c+=`<rect x="${70+x*50}" y="${55+y*50}" width="48" height="48" rx="6" fill="${k.has(x+","+y)?"#251b32":"#141624"}"/>`;
   const tw=[[1,1],[3,2],[4,0],[6,2],[7,4],[9,1]].map(([x,y])=>`<g transform="translate(${94+x*50} ${79+y*50})"><circle r="15" fill="#e9ecf5"/><circle r="6" fill="#3ee6ff"/><circle r="60" fill="none" stroke="#3ee6ff" stroke-opacity=".14"/></g>`).join("");
   const en=[2,4.5,7,10].map(i=>{const p=P[Math.floor(i)];return `<circle cx="${95+p[0]*50}" cy="${80+p[1]*50}" r="9" fill="#ff3d81"/>`}).join("");
@@ -110,7 +110,7 @@ const CASES = [
    ]
   }
  },
- {id:"enso",art:"enso",t:"ENSO",wip:1,when:{fr:"2026 – aujourd'hui",en:"2026 – present"},
+ {id:"concours-ubisoft-2027",art:"ubi",t:{fr:"Concours universitaire Ubisoft 2027",en:"Ubisoft Game Lab Competition 2027"},wip:1,when:{fr:"Hiver 2027",en:"Winter 2027"},ctx:{fr:"Équipe sélectionnée pour représenter l'Université Laval au Concours universitaire Ubisoft",en:"Team selected to represent Université Laval at the Ubisoft Game Lab Competition"},role:{fr:"Programmation graphique et programmation gameplay",en:"Graphics and gameplay programming"},stack:{fr:"Moteur et outils choisis selon les contraintes du concours",en:"Engine and tools chosen to fit the competition's constraints"},tags:["Ubisoft","Université Laval","Travail d'équipe","Graphics","Gameplay"],pitch:{fr:"Sélectionné pour représenter l'Université Laval au Concours universitaire Ubisoft 2027 : dix semaines en équipe pour livrer un prototype de jeu jouable, encadrés par des mentors d'Ubisoft.",en:"Selected to represent Université Laval at the 2027 Ubisoft Game Lab Competition: ten weeks as a team to ship a playable game prototype, guided by Ubisoft mentors."},s:{fr:[["Le concours","<p>Le Concours universitaire Ubisoft réunit des équipes d'universités québécoises. Chaque équipe a <b>10 semaines</b> pour livrer un prototype de jeu jouable qui respecte le thème et les contraintes imposés par un jury de professionnels d'Ubisoft, avec l'appui de deux mentors des studios québécois.</p>"],["Mon rôle","<p>J'ai été sélectionné pour faire partie de l'équipe qui représente l'Université Laval. Dans l'équipe, je me concentre sur la <b>programmation graphique</b> et la <b>programmation gameplay</b> : rendu, shaders et effets visuels, et sensations de jeu.</p>"],["Prochaines étapes","<ul><li>Dévoilement du thème officiel au lancement du concours, à la session d'hiver 2027.</li><li>Conception et production du prototype en équipe pendant dix semaines.</li><li>Cette fiche sera complétée avec le jeu, mes contributions techniques et des captures.</li></ul>"]],en:[["The competition","<p>The Ubisoft Game Lab Competition brings together teams from Quebec universities. Each team has <b>10 weeks</b> to deliver a playable game prototype that follows the theme and constraints set by a jury of Ubisoft professionals, with support from two mentors from Ubisoft's Quebec studios.</p>"],["My role","<p>I was selected for the team representing Université Laval. On the team, I focus on <b>graphics programming</b> and <b>gameplay programming</b>: rendering, shaders and visual effects, and game feel.</p>"],["Next steps","<ul><li>The official theme is revealed at the kick-off, in the Winter 2027 semester.</li><li>Designing and building the prototype as a team over ten weeks.</li><li>This page will be updated with the game, my technical contributions and captures.</li></ul>"]]}}, {id:"enso",art:"enso",t:"ENSO",wip:1,when:{fr:"2026 – aujourd'hui",en:"2026 – present"},
   ctx:{fr:"Projet personnel, objectif sortie sur Steam",en:"Personal project, aiming for a Steam release"},
   role:{fr:"Créateur du projet : game design, programmation, pipeline Blender vers Unity",en:"Project creator: game design, programming, Blender-to-Unity pipeline"},
   stack:"Unity 6 URP · C# · Blender · Python",
@@ -220,7 +220,7 @@ const GAL = {enso:[
  {shot:"toubkal/tk-cobra",c:"Cobra",n:{fr:"Boss du Sahara, dôme de survie",en:"Sahara boss, holdout dome"}}
  ]}
 
-const FEAT = ["toubkal","enso","last-bus-out","f1-jedi","tower-defense","raytracer","dx11-engine"];
+const FEAT = ["toubkal","concours-ubisoft-2027","enso","last-bus-out","f1-jedi","tower-defense","raytracer","dx11-engine"];
 const OTHER = [
  {t:{fr:"Dictionnaire de synonymes — AVL",en:"Synonym Dictionary — AVL"},id:"avl",when:{fr:"Hiver 2026",en:"Winter 2026"},d:{fr:"Arbre AVL auto-équilibré en C++, recherche par similarité de Levenshtein.",en:"Self-balancing AVL tree in C++, Levenshtein similarity search."},tags:["C++","Valgrind"]},
  {t:{fr:"Gestion d'un marché public",en:"Public Market Management"},when:{fr:"Hiver 2026",en:"Winter 2026"},d:{fr:"IFT-1004 : système de gestion d'un marché public en Python orienté objet.",en:"IFT-1004: public market management system in object-oriented Python."},tags:["Python","POO"]},
@@ -252,7 +252,7 @@ const statusBadge = (wip, t) => wip === 2
   ? `<span class="status live">${t.playable}</span>`
   : `<span class="status${wip?" wip":""}">${wip?t.inprog:t.done}</span>`;
 
-const SATS = ["enso","last-bus-out","raytracer","dx11-engine"];
+const SATS = ["concours-ubisoft-2027","enso","raytracer","dx11-engine"];
 const web = t => { const core = byId("toubkal");
  return `<div class="web" id="web"><svg class="lines" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9b8a0" stop-opacity=".9"/><stop offset="1" stop-color="#a78b71" stop-opacity=".1"/></linearGradient></defs></svg>
   <button class="core glass" data-case="toubkal"><div class="pic">${enArt(core.art)}</div><div class="cap"><h3>${L(core.t)}</h3>${statusBadge(core.wip,t)}</div></button>
@@ -352,7 +352,7 @@ const casePage = c => {
    <dl class="facts">
     <dt>${t.ctx}</dt><dd>${L(c.ctx)}</dd>
     <dt>${t.role2}</dt><dd>${L(c.role)}</dd>
-    <dt>${t.stack}</dt><dd>${c.stack}</dd>
+    <dt>${t.stack}</dt><dd>${L(c.stack)}</dd>
     <dt>${t.when}</dt><dd>${L(c.when)}</dd>
    </dl>
   </div><div class="pic">${enArt(c.art)}</div></div>
